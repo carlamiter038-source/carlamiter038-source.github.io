@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -5,52 +6,30 @@
      crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title id="pageTitle">Carla Miter Tech - Tecnologia, Sistemas, Guias Práticos & Portfólio</title>
+<title id="pageTitle">Carlamitertech - Portfólio, Serviços & Produtos</title>
 
 <!-- META TAG DE CONTA DO ADSENSE -->
 <meta name="google-adsense-account" content="ca-pub-2941217546237733">
 
 <!-- METATAGS DE INDEXAÇÃO PARA BUSCA NO GOOGLE -->
-<meta name="description" content="Carla Miter Tech - Soluções computacionais, desenvolvimento web e PWA, planilhas automatizadas, assessoria para abertura de MEI e guias práticos de tecnologia.">
-<meta name="keywords" content="Carla Miter Tech, abertura de MEI, desenvolvimento web, PWA, planilhas automatizadas, tecnologia para pequenos negócios">
-<meta name="author" content="Carla Miter">
+<meta name="description" content="Carla Miter Tech - Soluções computacionais, desenvolvimento web, sistemas sob medida, planilhas e assessoria para abertura de MEI.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://carlamiter038-source.github.io/carlamitertech/">
-
-<!-- Dados Estruturados Gratuitos para o Google (Schema.org) -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Carla Miter Tech",
-  "url": "https://carlamiter038-source.github.io/carlamitertech/",
-  "email": "carlamiter038@gmail.com",
-  "telephone": "+5531975644571",
-  "founder": {
-    "@type": "Person",
-    "name": "Carla Miter",
-    "jobTitle": "Técnica de Sistemas, Contadora Parceira e Analista de Mídias Sociais"
-  },
-  "description": "Soluções computacionais, desenvolvimento web e PWA, planilhas financeiras e assessoria especializada para abertura e gestão de MEI."
-}
-</script>
 
 <!-- Fontes do Google -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
     /* Variáveis de Tema Customizáveis */
     :root {
         --bg-main: transparent;
-        --bg-section-alt: rgba(3, 1, 1, 0.68);
-        --bg-card: rgba(20, 20, 20, 0.82);
+        --bg-section-alt: rgba(3, 1, 1, 0.6);
+        --bg-card: rgba(20, 20, 20, 0.75);
         --accent-color: #ffffff;
         --accent-text: #000000;
         --text-primary: #f3f3f3;
         --text-muted: #d0d0d0;
-        --border-color: rgba(255, 255, 255, 0.16);
+        --border-color: rgba(255, 255, 255, 0.15);
         --cyber-cyan: #00f0ff;
     }
 
@@ -72,16 +51,15 @@
         background-color: #0a0a0a;
         color: var(--text-primary);
         letter-spacing: 0.2px;
-        line-height: 1.65;
         transition: background-color 0.4s ease, color 0.4s ease;
     }
 
     /* Cabeçalho */
     header {
-        background-color: rgba(10, 10, 10, 0.92);
+        background-color: rgba(10, 10, 10, 0.85);
         backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--border-color);
-        padding: 16px 8%;
+        padding: 18px 8%;
         position: fixed;
         width: 100%;
         top: 0;
@@ -90,8 +68,6 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        flex-wrap: wrap;
-        gap: 12px;
     }
 
     .logo {
@@ -101,13 +77,12 @@
         letter-spacing: 1.5px;
         color: var(--text-primary);
         text-transform: uppercase;
-        text-decoration: none;
     }
 
     nav {
         display: flex;
         align-items: center;
-        gap: 18px;
+        gap: 20px;
         flex-wrap: wrap;
     }
 
@@ -141,8 +116,8 @@
 
     /* Seções Gerais */
     section {
-        padding: 115px 8% 80px 8%;
-        min-height: 75vh;
+        padding: 120px 8% 80px 8%;
+        min-height: 80vh;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -151,8 +126,7 @@
 
     .hero {
         border-bottom: 1px solid var(--border-color);
-        background-color: rgba(0, 0, 0, 0.45);
-        padding-top: 130px;
+        background-color: rgba(0, 0, 0, 0.4);
     }
 
     .hero-content-wrapper {
@@ -174,7 +148,6 @@
         object-fit: cover;
         border: 3px solid rgba(255, 255, 255, 0.3);
         box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
-        background-color: #1a1a1a;
     }
 
     .hero-text-content {
@@ -193,23 +166,23 @@
 
     .hero h1 {
         font-family: 'Playfair Display', serif;
-        font-size: 3.1rem;
+        font-size: 3.2rem;
         font-weight: 700;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
         color: var(--text-primary);
         line-height: 1.2;
     }
 
     .hero h2 {
-        font-size: 1.2rem;
+        font-size: 1.25rem;
         color: var(--text-muted);
         font-weight: 300;
     }
 
     .tech-vision {
-        background-color: rgba(255, 255, 255, 0.94);
-        border-left: 4px solid #000000;
-        padding: 22px 26px;
+        background-color: rgba(255, 255, 255, 0.9);
+        border-left: 3px solid #000000;
+        padding: 20px 24px;
         border-radius: 0 12px 12px 0;
         margin-bottom: 40px;
     }
@@ -217,7 +190,7 @@
     .tech-vision p {
         color: #1a1a1a;
         font-size: 1rem;
-        line-height: 1.65;
+        line-height: 1.6;
     }
 
     .section-title {
@@ -229,9 +202,8 @@
 
     .section-subtitle {
         color: #d0d0d0;
-        margin-bottom: 36px;
-        font-size: 0.98rem;
-        max-width: 800px;
+        margin-bottom: 40px;
+        font-size: 0.95rem;
     }
 
     /* Skills Grid */
@@ -265,97 +237,6 @@
     .skill-card p {
         color: #e0e0e0;
         font-size: 0.92rem;
-    }
-
-    /* ======================================================
-       SEÇÃO EDITORIAL: ARTIGOS & GUIAS PRÁTICOS (BASE ADSENSE)
-       ====================================================== */
-    .articles-section {
-        background-color: rgba(10, 10, 14, 0.85);
-        border-bottom: 1px solid var(--border-color);
-    }
-
-    .articles-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 28px;
-    }
-
-    .article-card {
-        background-color: var(--bg-card);
-        border: 1px solid var(--border-color);
-        border-radius: 14px;
-        padding: 28px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        transition: border-color 0.3s ease;
-    }
-
-    .article-card:hover {
-        border-color: rgba(255, 255, 255, 0.45);
-    }
-
-    .article-meta {
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 1.2px;
-        color: var(--cyber-cyan);
-        margin-bottom: 10px;
-        font-weight: 600;
-    }
-
-    .article-card h3 {
-        font-family: 'Playfair Display', serif;
-        font-size: 1.35rem;
-        color: #ffffff;
-        margin-bottom: 14px;
-        line-height: 1.35;
-    }
-
-    .article-card p {
-        color: #dcdcdc;
-        font-size: 0.93rem;
-        margin-bottom: 14px;
-        line-height: 1.65;
-    }
-
-    .article-card ul {
-        margin: 10px 0 18px 18px;
-        color: #d0d0d0;
-        font-size: 0.9rem;
-    }
-
-    .article-card ul li {
-        margin-bottom: 6px;
-    }
-
-    .btn-read-more {
-        align-self: flex-start;
-        background: transparent;
-        border: 1px solid rgba(255, 255, 255, 0.35);
-        color: #ffffff;
-        padding: 8px 18px;
-        border-radius: 20px;
-        font-size: 0.82rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.25s ease;
-        margin-top: 8px;
-    }
-
-    .btn-read-more:hover {
-        background: #ffffff;
-        color: #000000;
-    }
-
-    /* Espaço Reservado Limpo para Blocos de Anúncio (Evita Layout Shift) */
-    .ads-wrapper {
-        width: 100%;
-        max-width: 960px;
-        margin: 35px auto 10px auto;
-        text-align: center;
-        min-height: 90px;
     }
 
     /* Seção Mídia & Destaques */
@@ -399,7 +280,7 @@
     }
 
     .media-info {
-        padding: 18px 20px;
+        padding: 16px 20px;
     }
 
     .media-info h4 {
@@ -410,12 +291,12 @@
 
     .media-info p {
         color: #cccccc;
-        font-size: 0.88rem;
+        font-size: 0.85rem;
     }
 
     /* Seção de Produtos Digitais */
     .products-section {
-        background-color: rgba(0, 0, 0, 0.38);
+        background-color: rgba(0, 0, 0, 0.3);
         border-bottom: 1px solid var(--border-color);
     }
 
@@ -439,13 +320,13 @@
     }
 
     .product-card:hover {
-        border-color: rgba(255, 255, 255, 0.45);
+        border-color: rgba(255, 255, 255, 0.4);
         transform: translateY(-5px);
     }
 
     .product-image-container {
         width: 100%;
-        height: 250px;
+        height: 260px;
         background-color: #021024;
         border-radius: 10px;
         overflow: hidden;
@@ -483,15 +364,15 @@
 
     .product-card p {
         color: #d0d0d0;
-        font-size: 0.92rem;
+        font-size: 0.9rem;
         margin-bottom: 20px;
     }
 
     .product-price {
-        font-size: 1.25rem;
+        font-size: 1.3rem;
         font-weight: 700;
         color: var(--text-primary);
-        margin-bottom: 18px;
+        margin-bottom: 20px;
     }
 
     .btn-buy-product {
@@ -549,11 +430,11 @@
     .service-card p {
         color: var(--text-muted);
         margin-bottom: 25px;
-        font-size: 0.93rem;
+        font-size: 0.9rem;
     }
 
     .service-price {
-        font-size: 1.65rem;
+        font-size: 1.7rem;
         font-weight: 600;
         color: var(--text-primary);
         margin-bottom: 8px;
@@ -599,40 +480,9 @@
         opacity: 0.9;
     }
 
-    /* Seção FAQ (Perguntas Frequentes - Ótimo para AdSense) */
-    .faq-section {
-        background-color: rgba(12, 12, 16, 0.85);
-        border-bottom: 1px solid var(--border-color);
-    }
-
-    .faq-list {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        max-width: 900px;
-    }
-
-    .faq-item {
-        background-color: var(--bg-card);
-        border: 1px solid var(--border-color);
-        border-radius: 12px;
-        padding: 20px 24px;
-    }
-
-    .faq-item h4 {
-        color: #ffffff;
-        font-size: 1.05rem;
-        margin-bottom: 8px;
-    }
-
-    .faq-item p {
-        color: #d0d0d0;
-        font-size: 0.92rem;
-    }
-
     /* Seção Contato */
     .contact-section {
-        background-color: rgba(0, 0, 0, 0.45);
+        background-color: rgba(0, 0, 0, 0.4);
         border-bottom: 1px solid var(--border-color);
     }
 
@@ -643,7 +493,7 @@
     }
 
     .contact-item {
-        background-color: rgba(240, 240, 240, 0.94);
+        background-color: rgba(240, 240, 240, 0.9);
         border: 1px solid #d0d0d0;
         padding: 25px;
         border-radius: 12px;
@@ -667,11 +517,10 @@
     }
 
     .contact-item a {
-        font-size: 1.05rem;
+        font-size: 1.1rem;
         color: #111111;
         text-decoration: none;
         font-weight: 600;
-        word-break: break-word;
     }
 
     .contact-item a:hover {
@@ -708,8 +557,8 @@
 
     .inst-card p {
         color: #cccccc;
-        font-size: 0.93rem;
-        line-height: 1.65;
+        font-size: 0.92rem;
+        line-height: 1.6;
     }
 
     /* Modais */
@@ -721,7 +570,7 @@
         top: 0;
         width: 100%;
         height: 100%;
-        background-color: rgba(0, 0, 0, 0.88);
+        background-color: rgba(0, 0, 0, 0.85);
         backdrop-filter: blur(5px);
         justify-content: center;
         align-items: center;
@@ -729,11 +578,11 @@
 
     .modal-content {
         background-color: #141414;
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        padding: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 30px;
         border-radius: 16px;
-        max-width: 650px;
-        width: 92%;
+        max-width: 550px;
+        width: 90%;
         max-height: 85vh;
         overflow-y: auto;
         position: relative;
@@ -741,21 +590,20 @@
 
     .modal-content h4 {
         font-family: 'Playfair Display', serif;
-        font-size: 1.55rem;
-        margin-bottom: 16px;
+        font-size: 1.5rem;
+        margin-bottom: 15px;
         color: var(--text-primary);
     }
 
     .modal-content p {
-        color: #d4d4d4;
+        color: #cccccc;
         font-size: 0.95rem;
-        margin-bottom: 14px;
-        line-height: 1.65;
+        margin-bottom: 12px;
     }
 
     .pix-key-box {
         background-color: #0a0a0a;
-        border: 1px dashed rgba(255, 255, 255, 0.35);
+        border: 1px dashed rgba(255, 255, 255, 0.3);
         padding: 12px;
         border-radius: 8px;
         font-family: monospace;
@@ -769,7 +617,7 @@
         background-color: var(--accent-color);
         color: var(--accent-text);
         border: none;
-        padding: 10px 22px;
+        padding: 10px 20px;
         border-radius: 20px;
         font-weight: 600;
         cursor: pointer;
@@ -781,65 +629,15 @@
         position: absolute;
         top: 15px;
         right: 20px;
-        color: #aaaaaa;
-        font-size: 1.6rem;
-        cursor: pointer;
-    }
-
-    /* Banner de Consentimento de Cookies (Conformidade LGPD & Google AdSense) */
-    #cookieConsentBanner {
-        display: none;
-        position: fixed;
-        bottom: 20px;
-        left: 20px;
-        max-width: 440px;
-        width: calc(100% - 40px);
-        background-color: rgba(15, 15, 20, 0.97);
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        border-radius: 14px;
-        padding: 18px 20px;
-        z-index: 9500;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
-    }
-
-    #cookieConsentBanner p {
-        font-size: 0.82rem;
-        color: #d8d8d8;
-        margin-bottom: 12px;
-        line-height: 1.5;
-    }
-
-    .cookie-actions {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-    }
-
-    .btn-cookie-accept {
-        background: #ffffff;
-        color: #000000;
-        border: none;
-        padding: 7px 16px;
-        border-radius: 18px;
-        font-size: 0.8rem;
-        font-weight: 700;
-        cursor: pointer;
-    }
-
-    .btn-cookie-info {
-        background: transparent;
-        color: #cccccc;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        padding: 7px 14px;
-        border-radius: 18px;
-        font-size: 0.8rem;
+        color: #888888;
+        font-size: 1.5rem;
         cursor: pointer;
     }
 
     /* Rodapé */
     footer {
-        padding: 42px 8% 30px 8%;
-        background-color: rgba(5, 5, 5, 0.96);
+        padding: 40px 8% 25px 8%;
+        background-color: rgba(5, 5, 5, 0.95);
         border-top: 1px solid var(--border-color);
         color: #aaaaaa;
         font-size: 0.85rem;
@@ -861,7 +659,6 @@
 
     .footer-links a:hover {
         color: var(--text-primary);
-        text-decoration: underline;
     }
 
     .footer-copy {
@@ -883,6 +680,7 @@
         align-items: flex-end;
     }
 
+    /* Botão Flutuante Com Foto */
     .bot-launcher {
         width: 72px;
         height: 72px;
@@ -924,6 +722,7 @@
         z-index: 2;
     }
 
+    /* Card da Assistente */
     .bot-card {
         display: none;
         width: 380px;
@@ -944,6 +743,7 @@
         to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    /* Cabeçalho */
     .bot-header {
         background: linear-gradient(90deg, rgba(25, 40, 65, 0.95), rgba(12, 20, 35, 0.98));
         padding: 16px 20px;
@@ -994,8 +794,9 @@
         color: #ffffff;
     }
 
+    /* Palco da Foto Real */
     .bot-avatar-stage {
-        height: 150px;
+        height: 160px;
         background: radial-gradient(circle at 50% 40%, rgba(0, 240, 255, 0.15) 0%, rgba(5, 10, 20, 0.95) 75%);
         display: flex;
         justify-content: center;
@@ -1005,17 +806,18 @@
     }
 
     .bot-avatar-stage img {
-        width: 105px;
-        height: 105px;
+        width: 110px;
+        height: 110px;
         border-radius: 50%;
         object-fit: cover;
         border: 3px solid var(--cyber-cyan);
         box-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
     }
 
+    /* Chat / Balão de Resposta */
     .bot-body {
         padding: 18px;
-        max-height: 270px;
+        max-height: 280px;
         overflow-y: auto;
         display: flex;
         flex-direction: column;
@@ -1101,18 +903,16 @@
 
 <!-- Cabeçalho -->
 <header>
-    <a href="#perfil" class="logo" id="displayHeaderLogo">Carla Miter Tech</a>
+    <div class="logo" id="displayHeaderLogo">Carla Miter Tech</div>
     <nav>
         <a href="#perfil">Perfil</a>
-        <a href="#artigos">Guias &amp; Artigos</a>
         <a href="#midias">Destaques</a>
         <a href="#produtos">Produtos</a>
         <a href="#servicos">Serviços</a>
-        <a href="#faq">Dúvidas</a>
         <a href="#contato">Contato</a>
         <a href="#institucional">Institucional</a>
 
-        <a href="https://www.instagram.com/carlamitertech" target="_blank" rel="noopener" class="nav-insta" id="displayNavInstaLink">
+        <a href="#" target="_blank" class="nav-insta" id="displayNavInstaLink">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
             <span id="displayNavInsta">@carlamitertech</span>
         </a>
@@ -1123,236 +923,99 @@
 <section id="perfil" class="hero">
     <div class="hero-content-wrapper">
         <div class="profile-photo-container">
-            <img id="displayProfilePhoto" src="Foto.jpg" alt="Carla Miter - Técnica de Sistemas e Contadora Parceira">
+            <img id="displayProfilePhoto" src="" alt="Carla Miter">
         </div>
         <div class="hero-text-content">
-            <div class="hero-tag">Desenvolvimento, Gestão &amp; Tecnologia</div>
+            <div class="hero-tag">Desenvolvimento & Tecnologia</div>
             <h1 id="displayHeroTitle">Carla Miter Tech</h1>
-            <h2 id="displayHeroSubtitle">Técnica de Sistemas, Contadora Parceira &amp; Designer na Empresa. Soluções computacionais e desenvolvimento web sob medida.</h2>
+            <h2 id="displayHeroSubtitle">Técnica de Sistemas, Contadora Parceira & Designer na Empresa. Soluções computacionais e desenvolvimento web sob medida.</h2>
         </div>
     </div>
 
     <div class="tech-vision">
-        <p><strong id="displayVisionPrefix">Minha visão como técnica:</strong> <span id="displayVisionText">focada em criar soluções simples, acessíveis e funcionais para o dia a dia. Estou sempre em constante atualização e acompanhando as tendências da área de tecnologia para transformar rotinas administrativas e empreendedoras em processos digitais eficientes.</span></p>
+        <p><strong id="displayVisionPrefix">Minha visão como técnica:</strong> <span id="displayVisionText">focada em criar soluções simples, acessíveis e funcionais para o dia a dia. Estou sempre em constante atualização e acompanhando as tendências da área de tecnologia.</span></p>
     </div>
 
     <h3 class="section-title">Tecnologias e Ferramentas</h3>
-    <p class="section-subtitle">Conhecimentos técnicos, serviços digitais e especialidades desenvolvidas para autônomos, prestadores de serviços e pequenas empresas:</p>
+    <p class="section-subtitle">Conhecimentos técnicos, serviços digitais e especialidades:</p>
 
     <div class="skills-grid">
         <div class="skill-card">
-            <h4>Abertura e Regularização de MEI</h4>
-            <p>Especialista em Abertura de MEI para autônomos e empreendedores, orientação sobre CNAEs, emissão de DAS e obrigações anuais.</p>
+            <h4>Abertura de MEI</h4>
+            <p>Especialista em Abertura de MEI para autônomos e empreendedores.</p>
         </div>
         <div class="skill-card">
-            <h4>Linguagens &amp; Desenvolvimento Web</h4>
-            <p>HTML5, CSS3, JavaScript moderno e criação de Progressive Web Apps (PWAs) leves que funcionam diretamente no navegador do celular.</p>
+            <h4>Linguagens & Web</h4>
+            <p>HTML5, CSS3, JavaScript.</p>
         </div>
         <div class="skill-card">
-            <h4>Ferramentas de Escritório e Produtividade</h4>
-            <p>LibreOffice Calc/Writer, Excel avançado, automação de fórmulas financeiras e criação de PDFs interativos.</p>
+            <h4>Ferramentas de Escritório/Produtividade</h4>
+            <p>LibreOffice Calc/Writer, Excel avançado, criação de PDFs interativos.</p>
         </div>
         <div class="skill-card">
-            <h4>Hospedagem &amp; Controle de Versão</h4>
-            <p>Git, GitHub Pages e Vercel para publicação rápida, segura e sem custos recorrentes de infraestrutura.</p>
+            <h4>Hospedagem & Controle de Versão</h4>
+            <p>Git, GitHub, Vercel.</p>
         </div>
         <div class="skill-card">
-            <h4>Cartões de Visita Digitais &amp; Links de Bio</h4>
-            <p>Criação e adaptação em PWA/HTML simples. Monte um cartão de visita interativo para celular com botões diretos para WhatsApp e redes sociais.</p>
+            <h4>Cartões de Visita Digitais & Links de Bio</h4>
+            <p>Criação e adaptação em PWA/HTML simples. Monte um cartão de visita interativo para celular.</p>
         </div>
         <div class="skill-card">
             <h4>Digitalização de Documentos e Tabelas</h4>
-            <p>Para pessoas e pequenas empresas. Serviço de converter papéis, cadernos e anotações manuais em planilhas limpas, automatizadas com fórmulas e prontas para impressão.</p>
+            <p>Para pessoas e pequenas empresas. Serviço de converter papéis/cadernos/anotações em uma planilha limpa, automatizada com fórmulas e pronta para impressão.</p>
         </div>
-    </div>
-</section>
-
-<!-- ======================================================
-     SEÇÃO EDITORIAL: GUIAS PRÁTICOS & ARTIGOS ORIGINAIS
-     (Essencial para aprovação no Google AdSense sem custo)
-     ====================================================== -->
-<section id="artigos" class="articles-section">
-    <h2 class="section-title">Guias Práticos de Tecnologia &amp; Gestão</h2>
-    <p class="section-subtitle">Conteúdo técnico e educativo elaborado por Carla Miter para ajudar autônomos, microempreendedores e pequenos negócios a digitalizarem suas rotinas com simplicidade.</p>
-
-    <div class="articles-grid">
-        <!-- Artigo 1 -->
-        <article class="article-card">
-            <div>
-                <div class="article-meta">Empreendedorismo &amp; MEI • Leitura: 4 min</div>
-                <h3>Guia Completo: Como Abrir seu MEI com Segurança e Escolher o CNAE Correto</h3>
-                <p>Formalizar uma atividade autônoma como Microempreendedor Individual (MEI) traz benefícios importantes como emissão de nota fiscal, acesso a crédito empresarial e cobertura previdenciária. No entanto, muitos empreendedores cometem erros logo no cadastro inicial.</p>
-                <p>Antes de solicitar o CNPJ, é fundamental verificar se a sua ocupação consta na tabela oficial de atividades permitidas e definir corretamente a ocupação principal e as secundárias (até 15 atividades).</p>
-                <ul>
-                    <li>Separe seus documentos pessoais (CPF, título de eleitor ou recibo do IR) e tenha conta Gov.br nível Prata ou Ouro.</li>
-                    <li>Verifique a viabilidade de endereço junto à prefeitura do seu município antes de concluir o registro.</li>
-                    <li>Mantenha o pagamento mensal do DAS em dia para evitar multas e cancelamento do registro.</li>
-                </ul>
-            </div>
-            <button class="btn-read-more" onclick="openModal('artigo1Modal')">Ler guia completo &rsaquo;</button>
-        </article>
-
-        <!-- Artigo 2 -->
-        <article class="article-card">
-            <div>
-                <div class="article-meta">Tecnologia Web &amp; PWA • Leitura: 4 min</div>
-                <h3>O que são Progressive Web Apps (PWAs) e Por que Pequenos Negócios Estão Adotando</h3>
-                <p>Um Progressive Web App (PWA) combina o melhor de um site responsivo com a experiência de um aplicativo instalado no smartphone. Diferente dos aplicativos tradicionais, o cliente ou gestor não precisa baixar arquivos pesados nas lojas de aplicativos.</p>
-                <p>Com tecnologias padrão da web — HTML5, CSS3 e JavaScript — é possível armazenar dados localmente no dispositivo, permitindo que ferramentas de controle financeiro, agendas e geradores de recibos funcionem mesmo sem conexão constante com a internet.</p>
-                <ul>
-                    <li>Carregamento instantâneo e baixo consumo de memória no celular.</li>
-                    <li>Atalho direto na tela inicial com ícone personalizado da marca.</li>
-                    <li>Atualizações automáticas sem exigir que o usuário baixe novas versões manualmente.</li>
-                </ul>
-            </div>
-            <button class="btn-read-more" onclick="openModal('artigo2Modal')">Ler guia completo &rsaquo;</button>
-        </article>
-
-        <!-- Artigo 3 -->
-        <article class="article-card">
-            <div>
-                <div class="article-meta">Gestão Financeira • Leitura: 3 min</div>
-                <h3>Como Sair do Caderno de Anotações para Planilhas Automatizadas sem Complicação</h3>
-                <p>Anotar entradas e saídas em cadernos de papel é um hábito comum entre prestadores de serviço e comerciantes locais, mas dificulta saber o lucro real no fim do mês e aumenta o risco de perda de informações.</p>
-                <p>Ao migrar esses registros para planilhas estruturadas no Excel ou LibreOffice Calc, fórmulas simples passam a calcular automaticamente o saldo diário, a reserva para manutenção ou impostos e o total líquido mensal.</p>
-                <ul>
-                    <li>Separe sempre as despesas pessoais das movimentações do negócio.</li>
-                    <li>Padronize categorias como combustível, insumos, manutenção e pró-labore.</li>
-                    <li>Gere relatórios mensais em PDF para arquivamento seguro e prestação de contas.</li>
-                </ul>
-            </div>
-            <button class="btn-read-more" onclick="openModal('artigo3Modal')">Ler guia completo &rsaquo;</button>
-        </article>
-
-        <!-- Artigo 4 -->
-        <article class="article-card">
-            <div>
-                <div class="article-meta">Produtividade Digital • Leitura: 3 min</div>
-                <h3>Boas Práticas na Emissão de Recibos Digitais e Atendimento via WhatsApp</h3>
-                <p>A agilidade no pós-atendimento transmite profissionalismo e aumenta a confiança do cliente. Enviar um recibo digital organizado em PDF logo após a conclusão de um serviço ou corrida evita mal-entendidos e facilita o controle de ambas as partes.</p>
-                <p>Um bom recibo digital deve conter a identificação completa do prestador, descrição clara do serviço realizado, valor pago, forma de pagamento, data e assinatura digital ou validação visual.</p>
-                <ul>
-                    <li>Padronize mensagens de atendimento para responder orçamentos com rapidez.</li>
-                    <li>Utilize links diretos de contato para reduzir etapas até o fechamento do serviço.</li>
-                    <li>Mantenha uma cópia organizada de todos os comprovantes emitidos no mês.</li>
-                </ul>
-            </div>
-            <button class="btn-read-more" onclick="openModal('artigo4Modal')">Ler guia completo &rsaquo;</button>
-        </article>
-    </div>
-
-    <!-- Espaço preparado para blocos automáticos/manuais do AdSense -->
-    <div class="ads-wrapper" aria-label="Publicidade">
-        <ins class="adsbygoogle"
-             style="display:block"
-             data-ad-client="ca-pub-2941217546237733"
-             data-ad-format="auto"
-             data-full-width-responsive="true"></ins>
-        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
     </div>
 </section>
 
 <!-- Seção: Mídias & Destaques -->
 <section id="midias" class="media-section">
-    <h2 class="section-title">Galeria &amp; Destaques</h2>
-    <p class="section-subtitle">Confira demonstrações em vídeo, avisos e imagens dos projetos e novidades da Carla Miter Tech.</p>
-    <div class="media-grid" id="mediaGrid">
-        <div class="media-card">
-            <div class="media-container">
-                <video src="video_1.mp4" controls playsinline preload="metadata"></video>
-            </div>
-            <div class="media-info">
-                <h4>Apresentação Carla Miter Tech</h4>
-                <p>Abertura de MEI, sistemas, presença digital, produtos prontos e muito mais.</p>
-            </div>
-        </div>
-    </div>
+    <h2 class="section-title">Galeria & Destaques</h2>
+    <p class="section-subtitle">Confira demonstrações em vídeo, avisos e imagens dos projetos e novidades.</p>
+    <div class="media-grid" id="mediaGrid"></div>
 </section>
 
 <!-- Seção: Produtos Digitais & Soluções Prontas -->
 <section id="produtos" class="products-section">
-    <h2 class="section-title">Produtos &amp; Soluções Prontas</h2>
-    <p class="section-subtitle">Adquira soluções prontas desenvolvidas para otimizar sua rotina, suas finanças e o seu negócio.</p>
-    <div class="products-grid" id="productsGrid">
-        <!-- Renderizado dinamicamente e já estruturado -->
-    </div>
+    <h2 class="section-title">Produtos & Soluções Prontas</h2>
+    <p class="section-subtitle">Adquira soluções prontas desenvolvidas para otimizar sua rotina e seu negócio.</p>
+    <div class="products-grid" id="productsGrid"></div>
 </section>
 
 <!-- Seção de Serviços -->
 <section id="servicos" class="services-section">
-    <h2 class="section-title">Serviços &amp; Orçamento</h2>
-    <p class="section-subtitle">Entre em contato para solicitar um orçamento personalizado conforme a necessidade do seu projeto ou empresa.</p>
+    <h2 class="section-title">Serviços & Orçamento</h2>
+    <p class="section-subtitle">Entre em contato para solicitar um orçamento personalizado conforme sua necessidade.</p>
     <div class="services-grid">
         <div class="service-card">
             <div>
-                <h3>Desenvolvimento de Sistemas &amp; Soluções Digitais</h3>
-                <p>Desenvolvimento web sob medida, criação de cartões digitais interativos, automatização de planilhas financeiras e documentação técnica.</p>
+                <h3>Desenvolvimento de Sistemas & Soluções Digitais</h3>
+                <p>Desenvolvimento sob medida, criação de cartões interativos, automatização de planilhas e documentação técnica.</p>
                 <div class="service-price">A Combinar</div>
                 <div class="payment-methods">
-                    Pagamento via <span class="payment-link" onclick="openModal('pixModal')">PIX</span>
+                    <span class="payment-link" onclick="openModal('pixModal')">PIX</span>
                 </div>
             </div>
-            <a href="https://wa.me/5531975644571?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20personalizado." target="_blank" rel="noopener" id="displayServiceQuoteBtn" class="btn-pay">Solicitar Orçamento</a>
-        </div>
-
-        <div class="service-card">
-            <div>
-                <h3>Assessoria Completa para Abertura de MEI</h3>
-                <p>Abertura do CNPJ MEI, definição correta de atividades (CNAE), emissão do Certificado CCMEI e orientação inicial sobre emissão de guias DAS e notas fiscais.</p>
-                <div class="service-price">Consulte Valores</div>
-                <div class="payment-methods">
-                    Atendimento Online • <span class="payment-link" onclick="openModal('pixModal')">PIX</span>
-                </div>
-            </div>
-            <a href="https://wa.me/5531975644571?text=Ol%C3%A1!%20Gostaria%20de%20orienta%C3%A7%C3%A3o%20para%20abertura%20ou%20regulariza%C3%A7%C3%A3o%20de%20MEI." target="_blank" rel="noopener" class="btn-pay">Falar Sobre MEI</a>
-        </div>
-    </div>
-</section>
-
-<!-- Seção de Perguntas Frequentes (FAQ) -->
-<section id="faq" class="faq-section">
-    <h2 class="section-title">Perguntas Frequentes (FAQ)</h2>
-    <p class="section-subtitle">Respostas rápidas sobre o funcionamento dos nossos aplicativos web, planilhas e serviços de assessoria.</p>
-    <div class="faq-list">
-        <div class="faq-item">
-            <h4>1. Os aplicativos web (PWAs) funcionam em qualquer celular?</h4>
-            <p>Sim. Nossos sistemas e ferramentas web são compatíveis com navegadores modernos em Android, iOS (iPhone) e computadores, sem necessidade de ocupar espaço pesado na memória do aparelho.</p>
-        </div>
-        <div class="faq-item">
-            <h4>2. Como recebo os produtos digitais após a aquisição?</h4>
-            <p>Os produtos disponíveis na plataforma Hotmart possuem entrega imediata por e-mail logo após a confirmação do pagamento. Para projetos personalizados ou pedidos via WhatsApp, o envio e o suporte são feitos diretamente pelo nosso canal oficial.</p>
-        </div>
-        <div class="faq-item">
-            <h4>3. Vocês fazem conversão de planilhas antigas ou cadernos para Excel/Calc?</h4>
-            <p>Sim. Realizamos a digitalização completa de controles manuais, organizando os dados em planilhas limpas com cálculos automáticos e layout pronto para impressão ou uso no celular.</p>
-        </div>
-        <div class="faq-item">
-            <h4>4. Qual o horário de atendimento para suporte técnico e orçamentos?</h4>
-            <p>Nosso atendimento funciona de segunda a sexta-feira, das 08h às 18h, pelo WhatsApp (31) 97564-4571 ou pelos e-mails carlamiter038@gmail.com e sistemacmtech@gmail.com.</p>
+            <a href="#" target="_blank" id="displayServiceQuoteBtn" class="btn-pay">Solicitar Orçamento</a>
         </div>
     </div>
 </section>
 
 <!-- Seção Contato -->
 <section id="contato" class="contact-section">
-    <h2 class="section-title">Contato &amp; Suporte</h2>
-    <p class="section-subtitle">Entre em contato para dúvidas, suporte técnico ou acompanhe as novidades pelas redes sociais:</p>
+    <h2 class="section-title">Contato</h2>
+    <p class="section-subtitle">Entre em contato ou acompanhe o trabalho pelas redes sociais:</p>
     <div class="contact-grid">
         <div class="contact-item">
             <span>WhatsApp / Telefone</span>
-            <a href="tel:5531975644571" id="displayContactPhoneLink"><span id="displayContactPhone">(31) 97564-4571</span></a>
+            <a href="#" id="displayContactPhoneLink"><span id="displayContactPhone">(31) 97564-4571</span></a>
         </div>
         <div class="contact-item">
-            <span>E-mail Principal</span>
-            <a href="mailto:carlamiter038@gmail.com" id="displayContactEmailLink"><span id="displayContactEmail">carlamiter038@gmail.com</span></a>
+            <span>E-mail</span>
+            <a href="#" id="displayContactEmailLink"><span id="displayContactEmail">carlamiter038@gmail.com</span></a>
         </div>
         <div class="contact-item">
-            <span>Suporte Técnico</span>
-            <a href="mailto:sistemacmtech@gmail.com">sistemacmtech@gmail.com</a>
-        </div>
-        <div class="contact-item">
-            <span>Instagram Oficial</span>
-            <a href="https://www.instagram.com/carlamitertech" target="_blank" rel="noopener" id="displayContactInstaLink"><span id="displayContactInsta">@carlamitertech</span></a>
+            <span>Instagram</span>
+            <a href="#" target="_blank" id="displayContactInstaLink"><span id="displayContactInsta">@carlamitertech</span></a>
         </div>
     </div>
 </section>
@@ -1360,68 +1023,24 @@
 <!-- Seção Institucional -->
 <section id="institucional" class="inst-section">
     <h2 class="section-title">Institucional</h2>
-    <p class="section-subtitle">Nossos pilares fundamentais, visão de trabalho e compromisso com a transparência e os clientes.</p>
+    <p class="section-subtitle">Nossos pilares fundamentais, visão de trabalho e compromisso com os clientes.</p>
     <div class="inst-grid">
         <div class="inst-card">
             <h4>Missão</h4>
-            <p>Oferecer suporte tecnológico, educação prática e soluções digitais acessíveis, ajudando pequenos negócios e autônomos a se estruturarem e crescerem com facilidade.</p>
+            <p>Oferecer suporte tecnológico e soluções digitais acessíveis, ajudando pequenos negócios e autônomos a se estruturarem e crescerem com facilidade.</p>
         </div>
         <div class="inst-card">
             <h4>Visão</h4>
-            <p>Ser referência em soluções computacionais simples, funcionais e humanizadas, unindo desenvolvimento de sistemas, design e visão contábil prática.</p>
+            <p>Ser referência em soluções computacionais simples, funcionais e humanizadas, unindo tecnologia, design e visão contábil prática.</p>
         </div>
         <div class="inst-card">
             <h4>Valores</h4>
-            <p>Transparência, constante atualização técnica, simplicidade, ética profissional e respeito absoluto à privacidade e aos dados de cada usuário.</p>
+            <p>Transparência, constante atualização técnica, simplicidade, ética profissional e respeito absoluto aos dados de cada cliente.</p>
         </div>
     </div>
 </section>
 
-<!-- MODAIS DE ARTIGOS COMPLETOS -->
-<div id="artigo1Modal" class="modal">
-    <div class="modal-content">
-        <span class="close-modal" onclick="closeModal('artigo1Modal')">&times;</span>
-        <h4>Guia Completo: Como Abrir seu MEI com Segurança</h4>
-        <p>O Microempreendedor Individual (MEI) é a porta de entrada mais simples para quem trabalha por conta própria e deseja obter um CNPJ sem burocracia excessiva.</p>
-        <p><strong>1. Escolha correta das atividades (CNAE):</strong> O sistema permite cadastrar 1 ocupação principal e até 15 secundárias. Escolher atividades compatíveis com o serviço realmente prestado evita problemas na emissão de notas fiscais e no enquadramento tributário.</p>
-        <p><strong>2. Atenção ao limite de faturamento:</strong> O MEI possui teto anual proporcional aos meses em que a empresa esteve aberta no ano-calendário. Manter um controle mensal de entradas garante que você nunca ultrapasse o limite sem planejamento.</p>
-        <p><strong>3. Obrigações mensais e anuais:</strong> Todo mês é necessário pagar a guia DAS (Documento de Arrecadação do Simples Nacional), mesmo que não tenha havido faturamento no período. Além disso, até maio de cada ano deve ser entregue a Declaração Anual (DASN-SIMEI).</p>
-    </div>
-</div>
-
-<div id="artigo2Modal" class="modal">
-    <div class="modal-content">
-        <span class="close-modal" onclick="closeModal('artigo2Modal')">&times;</span>
-        <h4>Progressive Web Apps (PWAs) na Prática</h4>
-        <p>Os Progressive Web Apps utilizam padrões abertos da web para oferecer velocidade, responsividade e funcionamento offline diretamente pelo navegador do celular ou computador.</p>
-        <p><strong>Por que escolher um PWA para ferramentas de gestão?</strong> Em vez de exigir cadastros complexos em servidores externos, aplicativos focados em produtividade individual podem utilizar armazenamento local seguro (como LocalStorage e IndexedDB), mantendo o controle dos dados nas mãos do próprio usuário.</p>
-        <p><strong>Como instalar na tela inicial:</strong> Basta abrir o link do sistema no Google Chrome ou Safari e selecionar a opção <em>"Adicionar à tela inicial"</em>. O sistema passa a abrir em tela cheia como um aplicativo nativo.</p>
-    </div>
-</div>
-
-<div id="artigo3Modal" class="modal">
-    <div class="modal-content">
-        <span class="close-modal" onclick="closeModal('artigo3Modal')">&times;</span>
-        <h4>Do Caderno para Planilhas Automatizadas</h4>
-        <p>Quando um negócio cresce, controlar pedidos, corridas ou vendas apenas em anotações de papel torna-se arriscado. A digitalização permite visualizar indicadores reais em segundos.</p>
-        <p><strong>Estrutura recomendada para uma planilha eficiente:</strong></p>
-        <p>• <strong>Aba de Lançamentos Diários:</strong> Data, descrição, categoria, valor de entrada e valor de saída.<br>
-        • <strong>Aba de Resumo Mensal:</strong> Fórmulas automáticas (SOMA, SOMASE) que consolidam o faturamento bruto, os custos operacionais e o lucro líquido.<br>
-        • <strong>Backup Regular:</strong> Salvar cópias na nuvem ou exportar em PDF ao final de cada mês protege todo o histórico financeiro.</p>
-    </div>
-</div>
-
-<div id="artigo4Modal" class="modal">
-    <div class="modal-content">
-        <span class="close-modal" onclick="closeModal('artigo4Modal')">&times;</span>
-        <h4>Boas Práticas na Emissão de Recibos Digitais</h4>
-        <p>Um recibo bem elaborado comprova a quitação de um serviço ou venda e fortalece a credibilidade do profissional autônomo perante clientes pessoas físicas e jurídicas.</p>
-        <p><strong>Itens indispensáveis no documento:</strong> Nome completo ou razão social do emitente, CPF ou CNPJ, nome do pagador, valor numérico e por extenso, descrição objetiva do serviço prestado, local e data da emissão.</p>
-        <p>Com geradores digitais em PDF, todo esse preenchimento leva poucos segundos e o arquivo já sai formatado para envio imediato via WhatsApp ou e-mail.</p>
-    </div>
-</div>
-
-<!-- MODAIS INSTITUCIONAIS E DE CONFORMIDADE ADSENSE -->
+<!-- MODAIS -->
 <div id="pixModal" class="modal">
     <div class="modal-content" style="text-align: center;">
         <span class="close-modal" onclick="closeModal('pixModal')">&times;</span>
@@ -1436,71 +1055,54 @@
     <div class="modal-content">
         <span class="close-modal" onclick="closeModal('infoGeneraisModal')">&times;</span>
         <h4>Informações Gerais</h4>
-        <p><strong>Responsável:</strong> Carla Miter — Carla Miter Tech.</p>
-        <p><strong>Atendimento:</strong> Segunda a Sexta, das 08h às 18h (Horário de Brasília).</p>
-        <p><strong>Escopo de Serviços:</strong> Prestação de serviços autônomos de TI, desenvolvimento web e PWAs, criação de planilhas automatizadas, cartões digitais e assessoria na abertura e regularização de MEI.</p>
-        <p><strong>Canais Oficiais:</strong> WhatsApp (31) 97564-4571 | E-mails: carlamiter038@gmail.com e sistemacmtech@gmail.com.</p>
+        <p><strong>Atendimento:</strong> Segunda a Sexta, das 08h às 18h.</p>
+        <p><strong>Escopo de Serviços:</strong> Prestação de serviços autônomos de TI, consultoria técnica para sistemas, desenvolvimento de cartões digitais e assessoria na abertura de MEI.</p>
     </div>
 </div>
 
 <div id="avisoPrivacidadeModal" class="modal">
     <div class="modal-content">
         <span class="close-modal" onclick="closeModal('avisoPrivacidadeModal')">&times;</span>
-        <h4>Política de Privacidade</h4>
-        <p>A <strong>Carla Miter Tech</strong> respeita a privacidade de todos os visitantes e segue as diretrizes da Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018).</p>
-        <p><strong>1. Coleta e Uso de Dados:</strong> Os dados informados voluntariamente pelo usuário no chat de atendimento ou via WhatsApp (como nome, empresa e descrição do projeto) são utilizados exclusivamente para responder às solicitações e prestar os serviços contratados.</p>
-        <p><strong>2. Publicidade e Google AdSense:</strong> Este site utiliza o Google AdSense para exibir anúncios. Fornecedores terceiros, incluindo o Google, usam cookies para veicular anúncios com base em visitas anteriores do usuário a este website ou a outros websites na internet.</p>
-        <p><strong>3. Controle pelo Usuário:</strong> O uso de cookies de publicidade permite que o Google e seus parceiros veiculem anúncios com base na sua navegação. Você pode desativar a publicidade personalizada acessando as <a href="https://adssettings.google.com" target="_blank" rel="noopener" style="color: var(--cyber-cyan);">Configurações de Anúncios do Google</a>.</p>
+        <h4>Aviso de Privacidade</h4>
+        <p>Respeitamos a sua privacidade. Todos os dados fornecidos no formulário de contato ou via WhatsApp são utilizados estritamente para a prestação dos serviços solicitados.</p>
     </div>
 </div>
 
 <div id="canalEticaModal" class="modal">
     <div class="modal-content">
         <span class="close-modal" onclick="closeModal('canalEticaModal')">&times;</span>
-        <h4>Termos de Uso &amp; Canal de Ética</h4>
-        <p><strong>Termos de Uso:</strong> Todo o conteúdo informativo, artigos técnicos e códigos exibidos no portal Carla Miter Tech têm finalidade educativa e comercial legítima. É proibida a reprodução não autorizada dos materiais exclusivos sem atribuição.</p>
-        <p><strong>Canal de Ética:</strong> Para dúvidas, sugestões ou comunicações referentes à conduta profissional e aos serviços prestados, envie um e-mail para <strong>sistemacmtech@gmail.com</strong> com o assunto <em>"Canal de Ética"</em>.</p>
+        <h4>Canal de Ética</h4>
+        <p>Para dúvidas éticas ou sugestões referentes aos serviços prestados, envie um e-mail com o assunto <em>"Canal de Ética"</em>.</p>
     </div>
 </div>
 
 <div id="centralPrivacidadeModal" class="modal">
     <div class="modal-content">
         <span class="close-modal" onclick="closeModal('centralPrivacidadeModal')">&times;</span>
-        <h4>Central de Privacidade (LGPD)</h4>
-        <p>Em conformidade com a LGPD, você tem o direito de solicitar a confirmação, o acesso, a correção ou a exclusão de eventuais dados pessoais compartilhados em nossos canais de atendimento.</p>
-        <p>Para exercer seus direitos, entre em contato pelo e-mail <strong>carlamiter038@gmail.com</strong>.</p>
+        <h4>Central de Privacidade</h4>
+        <p>Você tem o direito de solicitar a confirmação, o acesso ou a exclusão de seus dados pessoais em nossos registros.</p>
     </div>
 </div>
 
 <div id="cookiesModal" class="modal">
     <div class="modal-content">
         <span class="close-modal" onclick="closeModal('cookiesModal')">&times;</span>
-        <h4>Política e Preferência de Cookies</h4>
-        <p>Utilizamos cookies essenciais para o funcionamento adequado da navegação, modais e preferências locais do navegador.</p>
-        <p>Além disso, parceiros de publicidade como o <strong>Google AdSense</strong> podem utilizar cookies e identificadores para exibir anúncios relevantes e medir o desempenho das campanhas. Você pode gerenciar ou bloquear cookies diretamente nas configurações do seu navegador a qualquer momento.</p>
-    </div>
-</div>
-
-<!-- Banner Discreto de Cookies -->
-<div id="cookieConsentBanner">
-    <p>Utilizamos cookies essenciais e cookies de publicidade (Google AdSense) para melhorar sua experiência e exibir conteúdo relevante. Ao continuar navegando, você concorda com nossa Política de Privacidade.</p>
-    <div class="cookie-actions">
-        <button class="btn-cookie-accept" onclick="acceptCookies()">Aceitar e Fechar</button>
-        <button class="btn-cookie-info" onclick="openModal('avisoPrivacidadeModal')">Saiba mais</button>
+        <h4>Preferência de Cookies</h4>
+        <p>Este site utiliza apenas cookies essenciais para o correto funcionamento das navegações da página e modais.</p>
     </div>
 </div>
 
 <!-- Rodapé -->
 <footer>
     <div class="footer-links">
-        <a href="javascript:void(0)" onclick="openModal('infoGeneraisModal')">Sobre &amp; Informações gerais</a>
-        <a href="javascript:void(0)" onclick="openModal('avisoPrivacidadeModal')">Política de privacidade</a>
+        <a href="javascript:void(0)" onclick="openModal('infoGeneraisModal')">Informações gerais</a>
+        <a href="javascript:void(0)" onclick="openModal('avisoPrivacidadeModal')">Aviso de privacidade</a>
         <a href="javascript:void(0)" onclick="openModal('centralPrivacidadeModal')">Central de privacidade</a>
-        <a href="javascript:void(0)" onclick="openModal('cookiesModal')">Política de cookies</a>
-        <a href="javascript:void(0)" onclick="openModal('canalEticaModal')">Termos de Uso &amp; Ética</a>
+        <a href="javascript:void(0)" onclick="openModal('cookiesModal')">Preferência de cookies</a>
+        <a href="javascript:void(0)" onclick="openModal('canalEticaModal')">Canal de Ética</a>
     </div>
     <div class="footer-copy">
-        <p>&copy; 2026 <span id="displayFooterName">Carla Miter Tech</span> - Todos os direitos reservados. | Suporte: sistemacmtech@gmail.com</p>
+        <p>&copy; <span id="displayFooterName">Carla Miter Tech</span> - Todos os direitos reservados.</p>
     </div>
 </footer>
 
@@ -1517,18 +1119,18 @@
                     <span>Atendimento Online</span>
                 </div>
             </div>
-            <button class="bot-close-btn" onclick="toggleBotCard()" aria-label="Fechar chat">&times;</button>
+            <button class="bot-close-btn" onclick="toggleBotCard()">&times;</button>
         </div>
 
         <!-- Palco da Foto Real -->
         <div class="bot-avatar-stage">
-            <img id="botAvatarImage" src="1000385669.jpg" alt="Assistente Virtual Carla Miter Tech">
+            <img id="botAvatarImage" src="1000385669.jpg" alt="Assistente Virtual">
         </div>
 
         <!-- Conteúdo do Chat -->
         <div class="bot-body" id="botBody">
             <div class="bot-speech-bubble" id="botBubbleText">
-                Olá! Seja bem-vindo(a) à Carla Miter Tech.<br><br>
+                Olá! Seja bem-vindo(a) à Carlamitertech.<br><br>
                 Como posso chamar você para iniciarmos nosso atendimento?
             </div>
         </div>
@@ -1565,7 +1167,7 @@
         email: "carlamiter038@gmail.com",
         insta: "@carlamitertech",
         pix: "carlapemi@outlook.com",
-        vision: "focada em criar soluções simples, acessíveis e funcionais para o dia a dia. Estou sempre em constante atualização e acompanhando as tendências da área de tecnologia para transformar rotinas administrativas e empreendedoras em processos digitais eficientes.",
+        vision: "focada em criar soluções simples, acessíveis e funcionais para o dia a dia. Estou sempre em constante atualização e acompanhando as tendências da área de tecnologia.",
         photo: "Foto.jpg"
     };
 
@@ -1607,7 +1209,7 @@
             id: 4,
             title: "Organize seu negócio em 7 dias",
             category: "Curso",
-            desc: "O Organize seu negócio em 7 dias é um curso prático e direto para estruturar processos, finanças e rotina comercial.",
+            desc: "O organize seu negócio em 7 dias é um curso prático e direto.",
             price: "Adquira",
             image: "1000418591.png",
             link: "https://hotmart.com/pt-br/marketplace/produtos/organize-seu-negocio-em-7-dias/O108811898M"
@@ -1615,8 +1217,8 @@
         {
             id: 5,
             title: "Plannerpets",
-            category: "Organização Pet",
-            desc: "Organização e cuidado completo para a rotina de saúde, vacinas e bem-estar do seu pet.",
+            category: "plannerpets",
+            desc: "Organização e cuidado.",
             price: "Adquira",
             image: "1000386604.jpg",
             link: "https://pay.hotmart.com/P108668391J"
@@ -1642,7 +1244,7 @@
     ];
 
     function renderSiteInfo() {
-        document.getElementById('pageTitle').innerText = `${siteInfo.name} - Tecnologia, Sistemas, Guias Práticos & Portfólio`;
+        document.getElementById('pageTitle').innerText = `${siteInfo.name} - Portfólio, Serviços & Produtos`;
         document.getElementById('displayHeaderLogo').innerText = siteInfo.name;
         document.getElementById('displayHeroTitle').innerText = siteInfo.name;
         document.getElementById('displayHeroSubtitle').innerText = siteInfo.subtitle;
@@ -1664,7 +1266,7 @@
         document.getElementById('displayContactInstaLink').href = instaUrl;
         document.getElementById('displayNavInstaLink').href = instaUrl;
 
-        document.getElementById('displayServiceQuoteBtn').href = `https://wa.me/${rawPhone}?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20personalizado.`;
+        document.getElementById('displayServiceQuoteBtn').href = `https://wa.me/${rawPhone}?text=Olá!%20Gostaria%20de%20solicitar%20um%20orçamento%20personalizado.`;
     }
 
     function renderMedia() {
@@ -1706,7 +1308,7 @@
         products.forEach(p => {
             const card = document.createElement('div');
             card.className = 'product-card';
-
+          
             let imageHtml = p.image ? `<div class="product-image-container"><img src="${p.image}" alt="${p.title}" loading="lazy"></div>` : '';
 
             card.innerHTML = `
@@ -1729,11 +1331,11 @@
         try {
             const product = products.find(p => p.id === productId);
             if (product.link) {
-                window.open(product.link, '_blank', 'noopener');
+                window.open(product.link, '_blank');
                 return;
             }
             const msg = encodeURIComponent(`Olá! Tenho interesse em adquirir o produto: ${product.title} (${product.price}).`);
-            window.open(`https://wa.me/${siteInfo.phone}?text=${msg}`, '_blank', 'noopener');
+            window.open(`https://wa.me/${siteInfo.phone}?text=${msg}`, '_blank');
         } catch (error) {
             console.error('Erro ao processar checkout:', error);
             alert('Não foi possível iniciar o checkout no momento.');
@@ -1754,18 +1356,6 @@
         if (event.target.classList.contains('modal')) event.target.style.display = "none";
     }
 
-    /* --- BANNER DE COOKIES --- */
-    function initCookieBanner() {
-        if (!localStorage.getItem('cmtech_cookies_accepted')) {
-            document.getElementById('cookieConsentBanner').style.display = 'block';
-        }
-    }
-
-    function acceptCookies() {
-        localStorage.setItem('cmtech_cookies_accepted', 'true');
-        document.getElementById('cookieConsentBanner').style.display = 'none';
-    }
-
     /* --- LÓGICA DO AGENTE DE ATENDIMENTO VIRTUAL ESPECIALISTA EM TI --- */
     let voiceEnabled = true;
     let botState = 0; // 0: aguardando nome, 1: aguardando empresa, 2: aguardando problema, 3: finalizado
@@ -1776,7 +1366,7 @@
         if (card.style.display === 'none' || card.style.display === '') {
             card.style.display = 'flex';
             if (botState === 0) {
-                speakText("Olá! Seja bem-vindo à Carla Miter Tech. Como posso chamar você para iniciarmos nosso atendimento?");
+                speakText("Olá! Seja bem-vindo à Carlamitertech. Como posso chamar você para iniciarmos nosso atendimento?");
             }
         } else {
             card.style.display = 'none';
@@ -1846,7 +1436,7 @@
         } else if (botState === 2) {
             clientData.problem = val;
             botState = 3;
-            responseText = `Obrigado pelas informações, ${clientData.name}.<br><br>O especialista técnico poderá analisar o seu caso em detalhes na nossa reunião. Vamos agendar?<br><br><a href="https://wa.me/${siteInfo.phone}?text=${encodeURIComponent('Olá, meu nome é ' + clientData.name + ' da empresa ' + clientData.company + '. Gostaria de agendar a consultoria técnica para: ' + clientData.problem)}" target="_blank" rel="noopener" style="color: var(--cyber-cyan); font-weight: 700; text-decoration: underline;">Clique aqui para confirmar no WhatsApp &rsaquo;</a>`;
+            responseText = `Obrigado pelas informações, ${clientData.name}.<br><br>O especialista técnico poderá analisar o seu caso em detalhes na nossa reunião. Vamos agendar?<br><br><a href="https://wa.me/${siteInfo.phone}?text=${encodeURIComponent('Olá, meu nome é ' + clientData.name + ' da empresa ' + clientData.company + '. Gostaria de agendar a consultoria técnica para: ' + clientData.problem)}" target="_blank" style="color: var(--cyber-cyan); font-weight: 700; text-decoration: underline;">Clique aqui para confirmar no WhatsApp &rsaquo;</a>`;
         } else {
             responseText = "Já registramos os seus dados. Para prosseguir com o agendamento da consultoria, clique no link do WhatsApp acima!";
         }
@@ -1883,9 +1473,8 @@
         renderSiteInfo();
         renderMedia();
         renderProducts();
-        initCookieBanner();
     });
 </script>
 </body>
-</html>
+</html> 
 
