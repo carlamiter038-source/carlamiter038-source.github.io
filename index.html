@@ -818,7 +818,7 @@
     }
 
     /* ======================================================
-       ESTILOS DA ASSISTENTE VIRTUAL ESPECIALISTA EM TI
+       ESTILOS DA ASSISTENTE VIRTUAL
        ====================================================== */
     #bot-container {
         position: fixed;
@@ -942,7 +942,7 @@
     }
 
     .bot-avatar-stage {
-        height: 160px;
+        height: 140px;
         background: radial-gradient(circle at 50% 40%, rgba(0, 240, 255, 0.15) 0%, rgba(5, 10, 20, 0.95) 75%);
         display: flex;
         justify-content: center;
@@ -952,8 +952,8 @@
     }
 
     .bot-avatar-stage img {
-        width: 110px;
-        height: 110px;
+        width: 96px;
+        height: 96px;
         border-radius: 50%;
         object-fit: cover;
         border: 3px solid var(--cyber-cyan);
@@ -961,23 +961,101 @@
     }
 
     .bot-body {
-        padding: 18px;
-        max-height: 280px;
+        padding: 16px;
+        max-height: 330px;
         overflow-y: auto;
         display: flex;
         flex-direction: column;
-        gap: 14px;
+        gap: 12px;
     }
 
     .bot-speech-bubble {
         background: rgba(26, 40, 65, 0.75);
         border: 1px solid rgba(0, 240, 255, 0.35);
         border-radius: 14px 14px 14px 3px;
-        padding: 14px 16px;
+        padding: 12px 14px;
         color: #f5f5f5;
-        font-size: 0.88rem;
-        line-height: 1.5;
+        font-size: 0.86rem;
+        line-height: 1.48;
         box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .bot-menu-box {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    .bot-menu-btn {
+        background: rgba(0, 240, 255, 0.1);
+        border: 1px solid rgba(0, 240, 255, 0.4);
+        color: #ffffff;
+        padding: 8px 12px;
+        border-radius: 10px;
+        text-align: left;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .bot-menu-btn:hover {
+        background: var(--cyber-cyan);
+        color: #000000;
+    }
+
+    .bot-detail-card {
+        background: rgba(11, 18, 30, 0.92);
+        border: 1px solid rgba(0, 240, 255, 0.45);
+        border-radius: 12px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .bot-detail-card img {
+        width: 100%;
+        height: 140px;
+        object-fit: contain;
+        background: #021024;
+        border-radius: 8px;
+    }
+
+    .bot-detail-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 4px;
+    }
+
+    .bot-wa-btn {
+        display: block;
+        text-align: center;
+        background: var(--cyber-cyan);
+        color: #000000;
+        font-weight: 700;
+        font-size: 0.8rem;
+        padding: 9px 12px;
+        border-radius: 10px;
+        text-decoration: none;
+    }
+
+    .bot-back-btn {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        color: #f3f3f3;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 7px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    .bot-back-btn:hover {
+        border-color: var(--cyber-cyan);
+        color: var(--cyber-cyan);
     }
 
     .bot-input-area {
@@ -1024,6 +1102,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 8px;
         background: rgba(10, 14, 22, 0.95);
     }
 
@@ -1340,7 +1419,7 @@
 </footer>
 
 <!-- ======================================================
-     AGENTE DE ATENDIMENTO VIRTUAL ESPECIALISTA EM TI
+     AGENTE DE ATENDIMENTO VIRTUAL
      ====================================================== -->
 <div id="bot-container">
     <div class="bot-card" id="botCard">
@@ -1348,7 +1427,7 @@
             <div class="bot-title-group">
                 <div class="bot-status-dot"></div>
                 <div class="bot-title-text">
-                    <h4>Assistente Especialista em TI</h4>
+                    <h4>Assistente virtual</h4>
                     <span>Atendimento Online</span>
                 </div>
             </div>
@@ -1356,7 +1435,7 @@
         </div>
 
         <div class="bot-avatar-stage">
-            <img id="botAvatarImage" src="1000385669.jpg" alt="Assistente Virtual">
+            <img id="botAvatarImage" src="1000385669.jpg" alt="Assistente virtual">
         </div>
 
         <div class="bot-body" id="botBody">
@@ -1367,7 +1446,7 @@
         </div>
 
         <div class="bot-input-area">
-            <input type="text" id="botUserInput" class="bot-input-field" placeholder="Digite sua resposta ou dúvida..." onkeypress="handleBotKeypress(event)">
+            <input type="text" id="botUserInput" class="bot-input-field" placeholder="Digite seu nome ou dúvida..." onkeypress="handleBotKeypress(event)">
             <button class="bot-send-btn" onclick="processUserResponse()">Enviar</button>
         </div>
 
@@ -1375,13 +1454,16 @@
             <button class="bot-voice-toggle active" id="btnVoiceToggle" onclick="toggleVoice()">
                 🔊 Voz: Ativada
             </button>
+            <button class="bot-voice-toggle" type="button" onclick="renderBotMenu()">
+                📋 Menu
+            </button>
             <span style="font-size: 0.7rem; color: #888;">Especialista em TI</span>
         </div>
     </div>
 
-    <div class="bot-launcher" onclick="toggleBotCard()" title="Falar com a Assistente de TI">
+    <div class="bot-launcher" onclick="toggleBotCard()" title="Falar com a Assistente virtual">
         <div class="bot-launcher-badge"></div>
-        <img id="botLauncherImage" src="1000385669.jpg" alt="Assistente Virtual">
+        <img id="botLauncherImage" src="1000385669.jpg" alt="Assistente virtual">
     </div>
 </div>
 
@@ -1586,16 +1668,15 @@
     }
 
     /* ======================================================
-       100 FRASES DE ATENDIMENTO — ASSISTENTE ESPECIALISTA EM TI
+       100 FRASES DE ATENDIMENTO — ASSISTENTE VIRTUAL
        ====================================================== */
     const SUPPORT_PHRASES = [
-        // 1-15: Boas-vindas, triagem e direcionamento
         { keys: ["oi", "olá", "ola", "bom dia", "boa tarde", "boa noite"], text: "Olá! Como posso ajudar você hoje na Carlamitertech?" },
         { keys: ["ajuda", "socorro", "atendimento", "falar com alguem"], text: "Estou aqui para orientar você. Conte qual é a sua dúvida ou o objetivo do seu negócio." },
         { keys: ["suporte", "tecnico", "whatsapp", "contato"], text: "Para atendimento direto, fale com o Suporte técnico @Carlamitertech no WhatsApp: https://wa.me/553175644571." },
         { keys: ["horario", "expediente", "funciona", "abre"], text: "Nosso atendimento principal ocorre de segunda a sexta, das 08h às 18h." },
         { keys: ["fim de semana", "sabado", "domingo"], text: "Aos finais de semana as mensagens ficam na fila e são respondidas no próximo ciclo de atendimento." },
-        { keys: ["quem e voce", "assistente", "robo", "ia"], text: "Sou a assistente virtual especialista em TI da Carlamitertech, treinada para tirar dúvidas rápidas e encaminhar casos." },
+        { keys: ["quem e voce", "assistente", "robo", "ia"], text: "Sou a assistente virtual da Carlamitertech, treinada para tirar dúvidas rápidas e encaminhar casos." },
         { keys: ["local", "cidade", "regiao", "minas"], text: "Atendemos online para todo o Brasil, com base operacional em Minas Gerais." },
         { keys: ["reuniao", "agendar", "chamada", "consultoria"], text: "Podemos agendar uma conversa técnica para levantar o escopo exato do seu projeto." },
         { keys: ["briefing", "requisitos", "escopo"], text: "Se já tiver uma ideia, envie objetivo, público-alvo, prazos e referências visuais." },
@@ -1605,8 +1686,6 @@
         { keys: ["duvida", "pergunta"], text: "Pode enviar sua pergunta. Se envolver configuração específica, o suporte técnico valida com você." },
         { keys: ["obrigado", "obrigada", "valeu", "grato"], text: "Por nada! Se precisar de mais algum detalhe, estou por aqui." },
         { keys: ["tchau", "ate logo", "encerrar"], text: "Até breve! Sucesso no seu projeto e conte com a Carlamitertech." },
-
-        // 16-30: Valores, orçamentos e pagamento
         { keys: ["preco", "valor", "quanto custa", "tabela"], text: "Os valores variam conforme o escopo ou campanha vigente; confirme o item no WhatsApp para receber o retorno atualizado." },
         { keys: ["orcamento", "proposta", "cotacao"], text: "Para orçamento personalizado, descreva o problema atual, o resultado esperado e o prazo desejado." },
         { keys: ["pix", "pagamento", "pagar", "chave"], text: "Aceitamos PIX pela chave carlapemi@outlook.com; clique em PIX na seção de serviços para copiar." },
@@ -1622,8 +1701,6 @@
         { keys: ["comparar", "diferenca", "qual escolher"], text: "Se você busca agilidade imediata, um produto pronto resolve; se há regra própria, vale ir de sob medida." },
         { keys: ["combo", "pacote", "conjunto"], text: "Podemos montar pacotes combinando site, cartão digital, planilhas e apoio inicial." },
         { keys: ["aprovacao", "contrato"], text: "Alinhamos escopo, entregas e prazos por escrito antes de iniciar a execução." },
-
-        // 31-45: Produtos digitais (Táxify, Agenda PWA, Baixista, Curso, Plannerpets, Recibo, Escala)
         { keys: ["taxify", "motorista", "corrida", "taxi"], text: "O App Web Táxify ajuda motoristas a acompanhar corridas, despesas e faturamento diário no celular." },
         { keys: ["agenda", "diaria", "rotina", "habitos"], text: "A Agenda Diária PWA reúne tarefas, calendário, finanças e metas em um formato leve para o dia a dia." },
         { keys: ["baixo", "baixista", "timbre", "afinador", "audio"], text: "O Aplicativo de Timbre para Baixista foi pensado para estudo, referência de timbre e apoio em monitoramento." },
@@ -1639,8 +1716,6 @@
         { keys: ["arquivo", "formato", "baixar"], text: "O formato de entrega (web, PWA, PDF ou planilha) varia conforme o produto escolhido." },
         { keys: ["tutorial", "como usar"], text: "Após o envio, orientamos os passos iniciais para você configurar e usar sem travar." },
         { keys: ["catalogo", "todos os produtos"], text: "Na seção Produtos você encontra os 7 itens disponíveis com resumo e acesso direto ao WhatsApp." },
-
-        // 46-60: PWA, Web, hospedagem e performance
         { keys: ["pwa", "offline", "instalar", "aplicativo"], text: "PWAs abrem no navegador e podem ser adicionados à tela inicial do celular com comportamento de app." },
         { keys: ["internet", "sem sinal", "conexao"], text: "Recursos com cache local funcionam mesmo com conexão instável, respeitando os limites do navegador." },
         { keys: ["android", "iphone", "ios", "celular"], text: "Nossos projetos web são responsivos para Android, iPhone e computadores." },
@@ -1656,8 +1731,6 @@
         { keys: ["integracao", "api", "whatsapp link"], text: "Integramos fluxos diretos de clique para WhatsApp, formulários e exportação simples." },
         { keys: ["manutencao", "suporte continuo"], text: "Oferecemos suporte pontual ou acompanhamento para ajustes evolutivos após a publicação." },
         { keys: ["migracao", "trocar site"], text: "Avaliamos o estado do site atual antes de migrar páginas, imagens e redirecionamentos." },
-
-        // 61-75: Planilhas, documentos e automação
         { keys: ["planilha", "excel", "calc", "libreoffice"], text: "Criamos e limpamos planilhas com fórmulas, validação e layout pronto para impressão." },
         { keys: ["digitalizar", "papel", "caderno", "anotacao"], text: "Convertemos anotações em papel ou fotos legíveis em tabelas estruturadas e editáveis." },
         { keys: ["formula", "procv", "xlookup", "soma"], text: "Revisamos fórmulas, totais e indicadores para reduzir erros manuais no fechamento." },
@@ -1673,8 +1746,6 @@
         { keys: ["macro", "script"], text: "Verificamos a compatibilidade entre Excel e LibreOffice Calc antes de automatizar rotinas." },
         { keys: ["erro ref", "valor", "nome?"], text: "Esses avisos indicam referência quebrada ou texto inesperado; o suporte pode auditar o arquivo." },
         { keys: ["template", "modelo pronto"], text: "Modelos prontos aceleram o início; ajustes de regra de negócio entram como personalização." },
-
-        // 76-90: MEI, apoio contábil e formalização
         { keys: ["mei", "abrir mei", "formalizar"], text: "Oferecemos orientação prática para abertura de MEI e organização inicial do empreendedor." },
         { keys: ["cnae", "atividade", "ocupacao"], text: "Ajudamos a conferir se a atividade pretendida se enquadra nas regras vigentes do MEI." },
         { keys: ["das", "guia", "imposto mei"], text: "Lembramos que o pagamento mensal do DAS mantém a regularidade; para emissão oficial, use canais governamentais." },
@@ -1690,8 +1761,6 @@
         { keys: ["mei para motorista", "app", "transporte"], text: "Verificamos o enquadramento adequado e a documentação necessária para atuar com segurança." },
         { keys: ["regularidade", "pendencia"], text: "Se houver débitos ou inconsistências, o diagnóstico inicial aponta o próximo encaminhamento." },
         { keys: ["documentos mei", "rg", "cpf", "gov"], text: "Tenha em mãos documentos básicos e acesso regularizado para agilizar a triagem." },
-
-        // 91-100: Privacidade, ética, LGPD e encerramento
         { keys: ["privacidade", "lgpd", "dados", "sigilo"], text: "Tratamos os dados informados apenas para atendimento e execução do serviço solicitado." },
         { keys: ["excluir dados", "apagar"], text: "Você pode solicitar confirmação ou remoção de registros pelos canais da Central de Privacidade." },
         { keys: ["cookies"], text: "Utilizamos apenas cookies essenciais para navegação e abertura de modais." },
@@ -1730,7 +1799,7 @@
         return bestMatch ? bestMatch.text : null;
     }
 
-    /* --- LÓGICA DO AGENTE DE ATENDIMENTO VIRTUAL ESPECIALISTA EM TI --- */
+    /* --- LÓGICA DA ASSISTENTE VIRTUAL --- */
     let voiceEnabled = true;
     let botState = 0;
     let clientData = { name: '', company: '', problem: '' };
@@ -1767,7 +1836,7 @@
         }
     }
 
-    function appendMessage(sender, text) {
+    function appendMessage(sender, htmlContent) {
         const body = document.getElementById('botBody');
         const bubble = document.createElement('div');
         bubble.className = 'bot-speech-bubble';
@@ -1776,9 +1845,48 @@
             bubble.style.borderColor = 'var(--cyber-cyan)';
             bubble.style.textAlign = 'right';
         }
-        bubble.innerHTML = text;
+        bubble.innerHTML = htmlContent;
         body.appendChild(bubble);
         body.scrollTop = body.scrollHeight;
+    }
+
+    function renderBotMenu(greetingPrefix = "") {
+        const buttonsHtml = products
+            .map(p => `<button class="bot-menu-btn" type="button" onclick="openBotProductDetail(${p.id})">${p.title}</button>`)
+            .join("");
+
+        const menuHtml = `
+            ${greetingPrefix ? `<div>${greetingPrefix}</div>` : ""}
+            <div style="margin-top:4px;">Escolha um produto abaixo para ver foto, detalhes ou ir para o WhatsApp:</div>
+            <div class="bot-menu-box">${buttonsHtml}</div>
+        `;
+        appendMessage('bot', menuHtml);
+        speakText("Aqui está o menu com os produtos disponíveis. Toque em uma opção para ver os detalhes.");
+    }
+
+    function openBotProductDetail(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+
+        const waUrl = product.whatsappUrl || buildProductSupportUrl(product.title);
+        const imageBlock = product.image
+            ? `<img src="${product.image}" alt="${product.title}" loading="lazy">`
+            : "";
+
+        const detailHtml = `
+            <div class="bot-detail-card">
+                ${imageBlock}
+                <strong style="color:#ffffff; font-size:0.95rem;">${product.title}</strong>
+                <span style="color:var(--cyber-cyan); font-size:0.74rem; text-transform:uppercase;">${product.category} • ${product.price}</span>
+                <p style="color:#d8d8d8; font-size:0.82rem; margin:0;">${product.desc}</p>
+                <div class="bot-detail-actions">
+                    <a class="bot-wa-btn" href="${waUrl}" target="_blank" rel="noopener noreferrer">Quero esse produto no WhatsApp &rsaquo;</a>
+                    <button class="bot-back-btn" type="button" onclick="renderBotMenu()">&lsaquo; Voltar ao menu inicial</button>
+                </div>
+            </div>
+        `;
+        appendMessage('bot', detailHtml);
+        speakText(`${product.title}. ${product.desc}`);
     }
 
     function formatLinksInText(text) {
@@ -1796,49 +1904,40 @@
         appendMessage('user', val);
         inputField.value = '';
 
-        let responseText = "";
         const lowerVal = val.toLowerCase();
-
-        // Se o usuário fizer uma pergunta clara após iniciar ou sobre temas específicos, consulta as 100 frases
-        const looksLikeQuestion = val.includes("?") || /\b(como|qual|quais|quanto|onde|quando|por que|porque|pode|posso|tem|funciona|aceita|prazo|mei|pix|pwa|pdf|planilha|recibo|escala|taxify|plannerpets|baixo|curso|lgpd|suporte)\b/i.test(lowerVal);
-
-        if (botState >= 1 && looksLikeQuestion) {
-            const matchedPhrase = findSupportPhrase(val);
-            if (matchedPhrase) {
-                responseText = `${formatLinksInText(matchedPhrase)}<br><br><a href="${SUPPORT_WHATSAPP_BASE}?text=${encodeURIComponent('Olá! Vim do site Carlamitertech e preciso de suporte técnico.')}" target="_blank" rel="noopener noreferrer" style="color: var(--cyber-cyan); font-weight: 700; text-decoration: underline;">Converse com Suporte técnico @Carlamitertech no WhatsApp &rsaquo;</a>`;
-                appendMessage('bot', responseText);
-                speakText(matchedPhrase);
-                return;
-            }
-        }
-
-        if (lowerVal.includes('preço') || lowerVal.includes('preco') || lowerVal.includes('quanto custa') || lowerVal.includes('valor') || lowerVal.includes('orçamento') || lowerVal.includes('orcamento')) {
-            const phrase = findSupportPhrase(val) || "O especialista técnico poderá analisar o seu caso em detalhes na nossa reunião. Vamos agendar?";
-            responseText = `${formatLinksInText(phrase)}<br><br><a href="${SUPPORT_WHATSAPP_BASE}?text=${encodeURIComponent('Olá! Gostaria de tirar dúvida sobre valores e suporte técnico.')}" target="_blank" rel="noopener noreferrer" style="color: var(--cyber-cyan); font-weight: 700; text-decoration: underline;">Converse com Suporte técnico @Carlamitertech no WhatsApp &rsaquo;</a>`;
-            appendMessage('bot', responseText);
-            speakText(phrase);
-            return;
-        }
 
         if (botState === 0) {
             clientData.name = val;
             botState = 1;
-            responseText = `Prazer em conhecê-lo(a), ${clientData.name}!<br><br>Qual é o nome da sua empresa ou negócio?`;
-        } else if (botState === 1) {
-            clientData.company = val;
-            botState = 2;
-            responseText = `Perfeito, ${clientData.company}.<br><br>Qual é o problema ou projeto técnico que vocês desejam resolver?`;
-        } else if (botState === 2) {
-            clientData.problem = val;
-            botState = 3;
-            responseText = `Obrigado pelas informações, ${clientData.name}.<br><br>O especialista técnico poderá analisar o seu caso em detalhes na nossa reunião. Vamos agendar?<br><br><a href="${SUPPORT_WHATSAPP_BASE}?text=${encodeURIComponent('Olá, meu nome é ' + clientData.name + ' da empresa ' + clientData.company + '. Gostaria de agendar a consultoria técnica para: ' + clientData.problem)}" target="_blank" rel="noopener noreferrer" style="color: var(--cyber-cyan); font-weight: 700; text-decoration: underline;">Converse com Suporte técnico @Carlamitertech no WhatsApp &rsaquo;</a>`;
-        } else {
-            const fallback = findSupportPhrase(val) || "Já registramos os seus dados. Para prosseguir, fale com o Suporte técnico @Carlamitertech no WhatsApp.";
-            responseText = `${formatLinksInText(fallback)}<br><br><a href="${SUPPORT_WHATSAPP_BASE}?text=${encodeURIComponent('Olá! Quero continuar o atendimento sobre: ' + (clientData.problem || val))}" target="_blank" rel="noopener noreferrer" style="color: var(--cyber-cyan); font-weight: 700; text-decoration: underline;">Converse com Suporte técnico @Carlamitertech no WhatsApp &rsaquo;</a>`;
+            const intro = `Prazer em conhecê-lo(a), <strong>${clientData.name}</strong>! Já registrei seu atendimento.`;
+            renderBotMenu(intro);
+            return;
         }
 
-        appendMessage('bot', responseText);
-        speakText(responseText.replace(/<[^>]*>?/gm, ''));
+        if (lowerVal === 'menu' || lowerVal.includes('voltar') || lowerVal.includes('catalogo') || lowerVal.includes('produtos')) {
+            renderBotMenu();
+            return;
+        }
+
+        const matchedProduct = products.find(p =>
+            lowerVal.includes(p.title.toLowerCase().replace('[pwa]', '').trim())
+        );
+        if (matchedProduct) {
+            openBotProductDetail(matchedProduct.id);
+            return;
+        }
+
+        const matchedPhrase = findSupportPhrase(val);
+        if (matchedPhrase) {
+            const responseText = `${formatLinksInText(matchedPhrase)}<br><br><a href="${SUPPORT_WHATSAPP_BASE}?text=${encodeURIComponent('Olá! Vim do site Carlamitertech e preciso de suporte técnico.')}" target="_blank" rel="noopener noreferrer" style="color: var(--cyber-cyan); font-weight: 700; text-decoration: underline;">Converse com Suporte técnico @Carlamitertech no WhatsApp &rsaquo;</a>`;
+            appendMessage('bot', responseText);
+            speakText(matchedPhrase);
+            return;
+        }
+
+        const fallback = "Não encontrei uma resposta exata para essa pergunta. Veja o menu de produtos ou fale com o suporte no WhatsApp.";
+        appendMessage('bot', `${fallback}<br><br><a href="${SUPPORT_WHATSAPP_BASE}?text=${encodeURIComponent('Olá! Gostaria de suporte técnico para: ' + val)}" target="_blank" rel="noopener noreferrer" style="color: var(--cyber-cyan); font-weight: 700; text-decoration: underline;">Converse com Suporte técnico @Carlamitertech no WhatsApp &rsaquo;</a>`);
+        speakText(fallback);
     }
 
     function speakText(text) {
