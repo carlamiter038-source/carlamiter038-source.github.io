@@ -261,6 +261,18 @@
         max-width: 240px;
     }
 
+    @media (max-width: 640px) {
+        .anim-stage {
+            height: 108px;
+            margin-bottom: 14px;
+        }
+
+        .anim-stage svg {
+            height: 92px;
+            max-width: 195px;
+        }
+    }
+
     /* Animação 1: Terminal de Código Sob Medida */
     .code-line-1 { stroke-dasharray: 60; stroke-dashoffset: 60; animation: drawLine 3.5s ease-in-out infinite; }
     .code-line-2 { stroke-dasharray: 85; stroke-dashoffset: 85; animation: drawLine 3.5s ease-in-out 0.4s infinite; }
@@ -312,7 +324,6 @@
     /* Animação 4: Cartões Digitais & Identidade Interativa */
     .card-layer-back { animation: cardShiftBack 4.5s ease-in-out infinite; }
     .card-layer-front { animation: cardShiftFront 4.5s ease-in-out infinite; }
-    .qr-scan-line { animation: scanMove 3s ease-in-out infinite; }
 
     @keyframes cardShiftBack {
         0%, 100% { transform: translate(0, 0); }
@@ -322,11 +333,6 @@
     @keyframes cardShiftFront {
         0%, 100% { transform: translate(0, 0); }
         50% { transform: translate(5px, 4px); }
-    }
-
-    @keyframes scanMove {
-        0%, 100% { transform: translateY(0px); opacity: 0.4; }
-        50% { transform: translateY(22px); opacity: 1; }
     }
 
     /* Respeita preferência de movimento reduzido do usuário */
@@ -1064,7 +1070,7 @@
         <div class="hero-text-content">
             <div class="hero-tag">Desenvolvimento & Tecnologia</div>
             <h1 id="displayHeroTitle">Carla Miter Tech</h1>
-            <h2 id="displayHeroSubtitle">Técnica de Sistemas, Contadora Parceira & Designer na Empresa. Soluções computacionais e desenvolvimento web sob medida.</h2>
+            <h2 id="displayHeroSubtitle">Técnica de Sistemas, Desenvolvimento e Tecnologia & Designer na Empresa. Apoio contábil para empreendedores e negócios, Soluções computacionais e desenvolvimento web sob medida.</h2>
         </div>
     </div>
 
@@ -1220,7 +1226,7 @@
                     <span class="payment-link" onclick="openModal('pixModal')">PIX</span>
                 </div>
             </div>
-            <a href="https://wa.me/5531975644571?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Planilhas%20ou%20Apoio%20MEI." target="_blank" class="btn-pay">Solicitar Orçamento</a>
+            <a href="#" target="_blank" id="displayServiceSheetsQuoteBtn" class="btn-pay">Solicitar Orçamento</a>
         </div>
 
     </div>
@@ -1382,7 +1388,7 @@
     /* --- DADOS ESTÁTICOS DO SITE --- */
     const siteInfo = {
         name: "Carla Miter Tech",
-        subtitle: "Técnica de Sistemas, Contadora Parceira & Designer na Empresa. Soluções computacionais e desenvolvimento web sob medida.",
+        subtitle: "Técnica de Sistemas, Desenvolvimento e Tecnologia & Designer na Empresa. Apoio contábil para empreendedores e negócios, Soluções computacionais e desenvolvimento web sob medida.",
         phone: "5531975644571",
         phoneFormatted: "(31) 97564-4571",
         email: "carlamiter038@gmail.com",
@@ -1488,6 +1494,7 @@
         document.getElementById('displayNavInstaLink').href = instaUrl;
 
         document.getElementById('displayServiceQuoteBtn').href = `https://wa.me/${rawPhone}?text=Olá!%20Gostaria%20de%20solicitar%20um%20orçamento%20personalizado.`;
+        document.getElementById('displayServiceSheetsQuoteBtn').href = `https://wa.me/${rawPhone}?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Planilhas%20ou%20Apoio%20MEI.`;
     }
 
     function renderMedia() {
