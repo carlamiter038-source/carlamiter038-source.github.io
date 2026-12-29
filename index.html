@@ -273,7 +273,6 @@
         }
     }
 
-    /* Animação 1: Terminal de Código Sob Medida */
     .code-line-1 { stroke-dasharray: 60; stroke-dashoffset: 60; animation: drawLine 3.5s ease-in-out infinite; }
     .code-line-2 { stroke-dasharray: 85; stroke-dashoffset: 85; animation: drawLine 3.5s ease-in-out 0.4s infinite; }
     .code-line-3 { stroke-dasharray: 45; stroke-dashoffset: 45; animation: drawLine 3.5s ease-in-out 0.8s infinite; }
@@ -290,7 +289,6 @@
         50% { opacity: 0; }
     }
 
-    /* Animação 2: Automação & Planilhas Inteligentes */
     .bar-grow-1 { transform-origin: bottom; animation: barPulse 3.2s ease-in-out infinite; }
     .bar-grow-2 { transform-origin: bottom; animation: barPulse 3.2s ease-in-out 0.4s infinite; }
     .bar-grow-3 { transform-origin: bottom; animation: barPulse 3.2s ease-in-out 0.8s infinite; }
@@ -306,7 +304,6 @@
         50% { r: 4.5; fill: var(--cyber-cyan); }
     }
 
-    /* Animação 3: App Web & PWA Mobile */
     .pwa-float { animation: floatSmooth 4s ease-in-out infinite; }
     .pwa-wave-1 { transform-origin: center; animation: pulseWave 3s ease-out infinite; }
     .pwa-wave-2 { transform-origin: center; animation: pulseWave 3s ease-out 1s infinite; }
@@ -321,7 +318,6 @@
         100% { transform: scale(1.35); opacity: 0; }
     }
 
-    /* Animação 4: Cartões Digitais & Identidade Interativa */
     .card-layer-back { animation: cardShiftBack 4.5s ease-in-out infinite; }
     .card-layer-front { animation: cardShiftFront 4.5s ease-in-out infinite; }
 
@@ -335,7 +331,6 @@
         50% { transform: translate(5px, 4px); }
     }
 
-    /* Respeita preferência de movimento reduzido do usuário */
     @media (prefers-reduced-motion: reduce) {
         .anim-stage * {
             animation: none !important;
@@ -512,7 +507,7 @@
         font-size: 1.3rem;
         font-weight: 700;
         color: var(--text-primary);
-        margin-bottom: 20px;
+        margin-bottom: 14px;
     }
 
     .btn-buy-product {
@@ -535,6 +530,14 @@
 
     .btn-buy-product:hover {
         opacity: 0.9;
+    }
+
+    .product-support-note {
+        margin-top: 10px;
+        font-size: 0.76rem;
+        color: var(--cyber-cyan);
+        text-align: center;
+        line-height: 1.35;
     }
 
     /* Seção de Serviços */
@@ -1125,7 +1128,6 @@
     <div class="products-showcase-bar">
         <div class="showcase-highlight">
             <div class="anim-stage" aria-hidden="true">
-                <!-- Animação 1: Aplicativos Web & PWAs Offline -->
                 <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle class="pwa-wave-1" cx="110" cy="60" r="34" stroke="#00f0ff" stroke-width="1" stroke-opacity="0.5"/>
                     <circle class="pwa-wave-2" cx="110" cy="60" r="46" stroke="#ffffff" stroke-width="0.8" stroke-opacity="0.3"/>
@@ -1147,7 +1149,6 @@
 
         <div class="showcase-highlight">
             <div class="anim-stage" aria-hidden="true">
-                <!-- Animação 2: Ferramentas Digitais, Recibos & Cartões -->
                 <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g class="card-layer-back">
                         <rect x="52" y="24" width="96" height="60" rx="8" fill="#101520" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"/>
@@ -1366,7 +1367,7 @@
         </div>
 
         <div class="bot-input-area">
-            <input type="text" id="botUserInput" class="bot-input-field" placeholder="Digite sua resposta aqui..." onkeypress="handleBotKeypress(event)">
+            <input type="text" id="botUserInput" class="bot-input-field" placeholder="Digite sua resposta ou dúvida..." onkeypress="handleBotKeypress(event)">
             <button class="bot-send-btn" onclick="processUserResponse()">Enviar</button>
         </div>
 
@@ -1386,6 +1387,8 @@
 
 <script>
     /* --- DADOS ESTÁTICOS DO SITE --- */
+    const SUPPORT_WHATSAPP_BASE = "https://wa.me/553175644571";
+
     const siteInfo = {
         name: "Carla Miter Tech",
         subtitle: "Técnica de Sistemas, Desenvolvimento e Tecnologia & Designer na Empresa. Apoio contábil para empreendedores e negócios, Soluções computacionais e desenvolvimento web sob medida.",
@@ -1408,13 +1411,19 @@
         }
     ];
 
+    function buildProductSupportUrl(productTitle) {
+        const text = `Quero esse produto: ${productTitle}`;
+        return `${SUPPORT_WHATSAPP_BASE}?text=${encodeURIComponent(text)}`;
+    }
+
     const products = [
         {
             id: 1,
             title: "App Web Táxify",
             category: "App Web",
             desc: "Aplicativo web voltado para motoristas gerenciarem corridas, despesas e faturamento diário de forma simples e direta no celular.",
-            price: "Clique e adquira"
+            price: "Clique e adquira",
+            whatsappUrl: buildProductSupportUrl("App Web Táxify")
         },
         {
             id: 2,
@@ -1422,7 +1431,8 @@
             category: "Agenda / PWA",
             desc: "Organização pessoal simples, completa e 100% offline. Módulos interativos de tarefas, calendário, finanças, metas e hábitos no seu celular.",
             price: "Consulte / Adquira",
-            image: "1000381994.jpg"
+            image: "1000381994.jpg",
+            whatsappUrl: buildProductSupportUrl("Agenda Diária PWA")
         },
         {
             id: 3,
@@ -1430,7 +1440,8 @@
             category: "Áudio / PWA",
             desc: "Modelador de baixo, DSP engine, afinador, analisador VU & Clip e plataforma de produção e monitoramento ao vivo para baixistas.",
             price: "Consulte / Adquira",
-            image: "1000382382.jpg"
+            image: "1000382382.jpg",
+            whatsappUrl: buildProductSupportUrl("Aplicativo de Timbre para Baixista")
         },
         {
             id: 4,
@@ -1439,7 +1450,7 @@
             desc: "O organize seu negócio em 7 dias é um curso prático e direto.",
             price: "Adquira",
             image: "1000418591.png",
-            link: "https://hotmart.com/pt-br/marketplace/produtos/organize-seu-negocio-em-7-dias/O108811898M"
+            whatsappUrl: buildProductSupportUrl("Organize seu negócio em 7 dias")
         },
         {
             id: 5,
@@ -1448,7 +1459,7 @@
             desc: "Organização e cuidado.",
             price: "Adquira",
             image: "1000386604.jpg",
-            link: "https://pay.hotmart.com/P108668391J"
+            whatsappUrl: buildProductSupportUrl("Plannerpets")
         },
         {
             id: 6,
@@ -1457,7 +1468,7 @@
             desc: "Gere recibos digitais profissionais em PDF em poucos segundos e compartilhe direto no WhatsApp dos seus clientes.",
             price: "Adquira",
             image: "1000429429.jpg",
-            link: "https://go.hotmart.com/J109070314W?dp=1"
+            whatsappUrl: buildProductSupportUrl("Recibo Profissional em Segundos")
         },
         {
             id: 7,
@@ -1466,7 +1477,7 @@
             desc: "Monte a escala do louvor de forma prática e envie direto no WhatsApp da equipe.",
             price: "Adquira",
             image: "1000429715.jpg",
-            link: "https://go.hotmart.com/A109074429R"
+            whatsappUrl: buildProductSupportUrl("Escala do Ministério")
         }
     ];
 
@@ -1536,8 +1547,12 @@
         products.forEach(p => {
             const card = document.createElement('div');
             card.className = 'product-card';
-          
-            let imageHtml = p.image ? `<div class="product-image-container"><img src="${p.image}" alt="${p.title}" loading="lazy"></div>` : '';
+
+            const imageHtml = p.image
+                ? `<div class="product-image-container"><img src="${p.image}" alt="${p.title}" loading="lazy"></div>`
+                : '';
+
+            const waUrl = p.whatsappUrl || buildProductSupportUrl(p.title);
 
             card.innerHTML = `
                 <div>
@@ -1548,26 +1563,12 @@
                 </div>
                 <div>
                     <div class="product-price">${p.price}</div>
-                    <button class="btn-buy-product" onclick="iniciarCompra(${p.id})">Comprar / Adquirir</button>
+                    <a class="btn-buy-product" href="${waUrl}" target="_blank" rel="noopener noreferrer">Comprar / Adquirir</a>
+                    <div class="product-support-note">Converse com Suporte técnico @Carlamitertech no WhatsApp</div>
                 </div>
             `;
             grid.appendChild(card);
         });
-    }
-
-    async function iniciarCompra(productId) {
-        try {
-            const product = products.find(p => p.id === productId);
-            if (product.link) {
-                window.open(product.link, '_blank');
-                return;
-            }
-            const msg = encodeURIComponent(`Olá! Tenho interesse em adquirir o produto: ${product.title} (${product.price}).`);
-            window.open(`https://wa.me/${siteInfo.phone}?text=${msg}`, '_blank');
-        } catch (error) {
-            console.error('Erro ao processar checkout:', error);
-            alert('Não foi possível iniciar o checkout no momento.');
-        }
     }
 
     function openModal(id) { document.getElementById(id).style.display = 'flex'; }
@@ -1582,6 +1583,151 @@
 
     window.onclick = function(event) {
         if (event.target.classList.contains('modal')) event.target.style.display = "none";
+    }
+
+    /* ======================================================
+       100 FRASES DE ATENDIMENTO — ASSISTENTE ESPECIALISTA EM TI
+       ====================================================== */
+    const SUPPORT_PHRASES = [
+        // 1-15: Boas-vindas, triagem e direcionamento
+        { keys: ["oi", "olá", "ola", "bom dia", "boa tarde", "boa noite"], text: "Olá! Como posso ajudar você hoje na Carlamitertech?" },
+        { keys: ["ajuda", "socorro", "atendimento", "falar com alguem"], text: "Estou aqui para orientar você. Conte qual é a sua dúvida ou o objetivo do seu negócio." },
+        { keys: ["suporte", "tecnico", "whatsapp", "contato"], text: "Para atendimento direto, fale com o Suporte técnico @Carlamitertech no WhatsApp: https://wa.me/553175644571." },
+        { keys: ["horario", "expediente", "funciona", "abre"], text: "Nosso atendimento principal ocorre de segunda a sexta, das 08h às 18h." },
+        { keys: ["fim de semana", "sabado", "domingo"], text: "Aos finais de semana as mensagens ficam na fila e são respondidas no próximo ciclo de atendimento." },
+        { keys: ["quem e voce", "assistente", "robo", "ia"], text: "Sou a assistente virtual especialista em TI da Carlamitertech, treinada para tirar dúvidas rápidas e encaminhar casos." },
+        { keys: ["local", "cidade", "regiao", "minas"], text: "Atendemos online para todo o Brasil, com base operacional em Minas Gerais." },
+        { keys: ["reuniao", "agendar", "chamada", "consultoria"], text: "Podemos agendar uma conversa técnica para levantar o escopo exato do seu projeto." },
+        { keys: ["briefing", "requisitos", "escopo"], text: "Se já tiver uma ideia, envie objetivo, público-alvo, prazos e referências visuais." },
+        { keys: ["comecar", "primeiro passo", "por onde"], text: "O primeiro passo é definir se você precisa de um produto pronto ou de um desenvolvimento sob medida." },
+        { keys: ["idioma", "ingles", "espanhol"], text: "O atendimento padrão é em português; projetos multilíngues podem ser avaliados sob consulta." },
+        { keys: ["urgente", "rapido", "hoje"], text: "Para demandas urgentes, informe o prazo exato no WhatsApp para verificarmos disponibilidade." },
+        { keys: ["duvida", "pergunta"], text: "Pode enviar sua pergunta. Se envolver configuração específica, o suporte técnico valida com você." },
+        { keys: ["obrigado", "obrigada", "valeu", "grato"], text: "Por nada! Se precisar de mais algum detalhe, estou por aqui." },
+        { keys: ["tchau", "ate logo", "encerrar"], text: "Até breve! Sucesso no seu projeto e conte com a Carlamitertech." },
+
+        // 16-30: Valores, orçamentos e pagamento
+        { keys: ["preco", "valor", "quanto custa", "tabela"], text: "Os valores variam conforme o escopo ou campanha vigente; confirme o item no WhatsApp para receber o retorno atualizado." },
+        { keys: ["orcamento", "proposta", "cotacao"], text: "Para orçamento personalizado, descreva o problema atual, o resultado esperado e o prazo desejado." },
+        { keys: ["pix", "pagamento", "pagar", "chave"], text: "Aceitamos PIX pela chave carlapemi@outlook.com; clique em PIX na seção de serviços para copiar." },
+        { keys: ["parcela", "cartao", "credito", "boleto"], text: "Condições de parcelamento ou links externos dependem do produto ou acordo combinado no atendimento." },
+        { keys: ["desconto", "promocao", "cupom"], text: "Consulte a equipe no WhatsApp se há condições especiais para pacotes ou indicações." },
+        { keys: ["nota fiscal", "recibo", "nf"], text: "Emitimos recibos e orientamos sobre documentação conforme o tipo de contratação." },
+        { keys: ["sinal", "entrada", "adiantamento"], text: "Em projetos sob medida, costuma haver sinal inicial para reserva de agenda e saldo na entrega." },
+        { keys: ["reembolso", "devolucao", "garantia"], text: "As regras de troca, cancelamento ou suporte pós-entrega são informadas antes da confirmação." },
+        { keys: ["gratuito", "gratis", "teste", "demo"], text: "Alguns recursos possuem demonstração ou prévia; pergunte qual solução você quer testar." },
+        { keys: ["mensalidade", "recorrencia", "assinatura"], text: "Soluções prontas não exigem mensalidade obrigatória, salvo hospedagem ou serviços extras contratados." },
+        { keys: ["custo escondido", "taxa"], text: "Não aplicamos taxas ocultas; qualquer custo de domínio ou hospedagem é avisado previamente." },
+        { keys: ["fechar", "contratar", "comprar"], text: "Para adquirir qualquer produto, use o botão da solução para abrir o WhatsApp com o nome já preenchido." },
+        { keys: ["comparar", "diferenca", "qual escolher"], text: "Se você busca agilidade imediata, um produto pronto resolve; se há regra própria, vale ir de sob medida." },
+        { keys: ["combo", "pacote", "conjunto"], text: "Podemos montar pacotes combinando site, cartão digital, planilhas e apoio inicial." },
+        { keys: ["aprovacao", "contrato"], text: "Alinhamos escopo, entregas e prazos por escrito antes de iniciar a execução." },
+
+        // 31-45: Produtos digitais (Táxify, Agenda PWA, Baixista, Curso, Plannerpets, Recibo, Escala)
+        { keys: ["taxify", "motorista", "corrida", "taxi"], text: "O App Web Táxify ajuda motoristas a acompanhar corridas, despesas e faturamento diário no celular." },
+        { keys: ["agenda", "diaria", "rotina", "habitos"], text: "A Agenda Diária PWA reúne tarefas, calendário, finanças e metas em um formato leve para o dia a dia." },
+        { keys: ["baixo", "baixista", "timbre", "afinador", "audio"], text: "O Aplicativo de Timbre para Baixista foi pensado para estudo, referência de timbre e apoio em monitoramento." },
+        { keys: ["7 dias", "curso", "organize seu negocio"], text: "O curso Organize seu negócio em 7 dias traz um roteiro prático para estruturar processos básicos." },
+        { keys: ["plannerpets", "pet", "cachorro", "gato"], text: "O Plannerpets organiza vacinas, consultas, rotina e gastos do seu pet em um só lugar." },
+        { keys: ["recibo", "comprovante", "pdf"], text: "O Recibo Profissional em Segundos agiliza a emissão de comprovantes digitais para enviar ao cliente." },
+        { keys: ["escala", "ministerio", "louvor", "equipe"], text: "A Escala do Ministério facilita organizar datas e funções da equipe e compartilhar no WhatsApp." },
+        { keys: ["link do produto", "onde compra", "adquirir"], text: "Todos os botões de Comprar / Adquirir direcionam para o WhatsApp com a frase 'Quero esse produto:' e o nome." },
+        { keys: ["atualizacao do produto", "versao nova"], text: "Melhorias em produtos digitais seguem o cronograma da plataforma; consulte o suporte sobre sua versão." },
+        { keys: ["revenda", "afiliado", "parceria"], text: "Interesse em parcerias ou revenda pode ser tratado diretamente pelo canal de suporte." },
+        { keys: ["licenca", "quantos aparelhos"], text: "As condições de uso por dispositivo são explicadas no momento da contratação." },
+        { keys: ["personalizar produto", "logo no recibo"], text: "Customizações visuais em ferramentas prontas podem ser cotadas como serviço adicional." },
+        { keys: ["arquivo", "formato", "baixar"], text: "O formato de entrega (web, PWA, PDF ou planilha) varia conforme o produto escolhido." },
+        { keys: ["tutorial", "como usar"], text: "Após o envio, orientamos os passos iniciais para você configurar e usar sem travar." },
+        { keys: ["catalogo", "todos os produtos"], text: "Na seção Produtos você encontra os 7 itens disponíveis com resumo e acesso direto ao WhatsApp." },
+
+        // 46-60: PWA, Web, hospedagem e performance
+        { keys: ["pwa", "offline", "instalar", "aplicativo"], text: "PWAs abrem no navegador e podem ser adicionados à tela inicial do celular com comportamento de app." },
+        { keys: ["internet", "sem sinal", "conexao"], text: "Recursos com cache local funcionam mesmo com conexão instável, respeitando os limites do navegador." },
+        { keys: ["android", "iphone", "ios", "celular"], text: "Nossos projetos web são responsivos para Android, iPhone e computadores." },
+        { keys: ["hospedagem", "github", "vercel", "servidor"], text: "Trabalhamos com hospedagem em GitHub Pages, Vercel e ambientes compatíveis com HTML5/CSS3/JS." },
+        { keys: ["dominio", "com.br", "dns", "ssl"], text: "Ajudamos na configuração de domínio próprio e certificado HTTPS quando necessário." },
+        { keys: ["seo", "google", "indexar", "busca"], text: "Estruturamos metatags, títulos e hierarquia semântica para apoiar a indexação nos buscadores." },
+        { keys: ["adsense", "anuncio", "monetizar"], text: "Integramos scripts de monetização respeitando o layout e as políticas da rede." },
+        { keys: ["lento", "velocidade", "carregando"], text: "Priorizamos SVG, CSS leve e carregamento sob demanda para manter boas respostas no mobile." },
+        { keys: ["bug", "erro", "nao abre", "travou"], text: "Informe navegador, aparelho e print do erro para o suporte técnico reproduzir e corrigir." },
+        { keys: ["responsivo", "tela", "layout"], text: "Testamos as interfaces em larguras variadas para evitar cortes ou rolagem horizontal excessiva." },
+        { keys: ["animacao", "movimento", "svg"], text: "As animações do site usam SVG e CSS leves e respeitam a preferência de movimento reduzido." },
+        { keys: ["codigo fonte", "repositorio", "git"], text: "A entrega de código-fonte ou acesso a repositório é definida no escopo do projeto." },
+        { keys: ["integracao", "api", "whatsapp link"], text: "Integramos fluxos diretos de clique para WhatsApp, formulários e exportação simples." },
+        { keys: ["manutencao", "suporte continuo"], text: "Oferecemos suporte pontual ou acompanhamento para ajustes evolutivos após a publicação." },
+        { keys: ["migracao", "trocar site"], text: "Avaliamos o estado do site atual antes de migrar páginas, imagens e redirecionamentos." },
+
+        // 61-75: Planilhas, documentos e automação
+        { keys: ["planilha", "excel", "calc", "libreoffice"], text: "Criamos e limpamos planilhas com fórmulas, validação e layout pronto para impressão." },
+        { keys: ["digitalizar", "papel", "caderno", "anotacao"], text: "Convertemos anotações em papel ou fotos legíveis em tabelas estruturadas e editáveis." },
+        { keys: ["formula", "procv", "xlookup", "soma"], text: "Revisamos fórmulas, totais e indicadores para reduzir erros manuais no fechamento." },
+        { keys: ["dashboard", "grafico", "relatorio"], text: "Estruturamos resumos visuais para acompanhar entradas, saídas e metas com clareza." },
+        { keys: ["pdf interativo", "formulario pdf"], text: "Desenvolvemos PDFs organizados para apresentação, catálogos ou preenchimento simples." },
+        { keys: ["backup", "perdi dados", "recuperar"], text: "Recomendamos manter cópias periódicas em nuvem e exportações locais em CSV/XLSX." },
+        { keys: ["importar", "csv", "migrar planilha"], text: "Padronizamos colunas e caracteres antes de importar dados para outro sistema." },
+        { keys: ["imprimir", "margem", "pagina"], text: "Configuramos áreas de impressão para evitar tabelas quebradas em várias folhas." },
+        { keys: ["controle financeiro", "caixa", "fluxo"], text: "Separamos movimentações pessoais e do negócio para facilitar a leitura do caixa." },
+        { keys: ["estoque", "inventario"], text: "Montamos controles de entrada, saída e estoque mínimo adequados ao porte da operação." },
+        { keys: ["cliente", "cadastro", "crm simples"], text: "Organizamos bases de clientes com histórico de atendimentos e status de cobrança." },
+        { keys: ["senha", "proteger planilha"], text: "Podemos aplicar proteções básicas de células, lembrando que segurança total exige gestão de acesso." },
+        { keys: ["macro", "script"], text: "Verificamos a compatibilidade entre Excel e LibreOffice Calc antes de automatizar rotinas." },
+        { keys: ["erro ref", "valor", "nome?"], text: "Esses avisos indicam referência quebrada ou texto inesperado; o suporte pode auditar o arquivo." },
+        { keys: ["template", "modelo pronto"], text: "Modelos prontos aceleram o início; ajustes de regra de negócio entram como personalização." },
+
+        // 76-90: MEI, apoio contábil e formalização
+        { keys: ["mei", "abrir mei", "formalizar"], text: "Oferecemos orientação prática para abertura de MEI e organização inicial do empreendedor." },
+        { keys: ["cnae", "atividade", "ocupacao"], text: "Ajudamos a conferir se a atividade pretendida se enquadra nas regras vigentes do MEI." },
+        { keys: ["das", "guia", "imposto mei"], text: "Lembramos que o pagamento mensal do DAS mantém a regularidade; para emissão oficial, use canais governamentais." },
+        { keys: ["ccmei", "certificado", "cnpj"], text: "Após a formalização, mantenha seus comprovantes e dados cadastrais sempre arquivados." },
+        { keys: ["dasn", "declaracao anual"], text: "A declaração anual do MEI deve ser acompanhada dentro do prazo oficial da Receita." },
+        { keys: ["alterar mei", "mudar endereco"], text: "Alterações cadastrais exigem conferência de endereço, atividade e regras locais." },
+        { keys: ["baixar mei", "encerrar", "fechar empresa"], text: "Encerramento de MEI requer atenção a pendências e declaração final." },
+        { keys: ["contador", "contabilidade", "parceira"], text: "Nosso apoio é voltado à organização prática e orientação; casos fiscais complexos exigem contador habilitado." },
+        { keys: ["limite mei", "faturamento"], text: "Acompanhe o faturamento bruto mensal para não ultrapassar o teto permitido da categoria." },
+        { keys: ["conta pj", "banco mei"], text: "Ter conta separada facilita conciliação de PIX, cartões e despesas operacionais." },
+        { keys: ["funcionario mei", "contratar"], text: "Regras trabalhistas e encargos de contratação devem ser validados com apoio contábil." },
+        { keys: ["alvara", "prefeitura"], text: "Exigências de alvará e vigilância variam conforme o município e o ramo de atividade." },
+        { keys: ["mei para motorista", "app", "transporte"], text: "Verificamos o enquadramento adequado e a documentação necessária para atuar com segurança." },
+        { keys: ["regularidade", "pendencia"], text: "Se houver débitos ou inconsistências, o diagnóstico inicial aponta o próximo encaminhamento." },
+        { keys: ["documentos mei", "rg", "cpf", "gov"], text: "Tenha em mãos documentos básicos e acesso regularizado para agilizar a triagem." },
+
+        // 91-100: Privacidade, ética, LGPD e encerramento
+        { keys: ["privacidade", "lgpd", "dados", "sigilo"], text: "Tratamos os dados informados apenas para atendimento e execução do serviço solicitado." },
+        { keys: ["excluir dados", "apagar"], text: "Você pode solicitar confirmação ou remoção de registros pelos canais da Central de Privacidade." },
+        { keys: ["cookies"], text: "Utilizamos apenas cookies essenciais para navegação e abertura de modais." },
+        { keys: ["etica", "denuncia", "ouvidoria"], text: "Sugestões ou relatos éticos podem ser enviados pelo modal Canal de Ética." },
+        { keys: ["seguranca", "golpe", "fraude"], text: "Confirme sempre nossos canais oficiais antes de enviar comprovantes ou informações sensíveis." },
+        { keys: ["prazo", "entrega", "demora"], text: "O prazo depende da complexidade e da velocidade de envio dos materiais pelo cliente." },
+        { keys: ["revisao", "ajuste", "alteracao"], text: "Rodadas de ajuste são combinadas no escopo para garantir alinhamento com o briefing." },
+        { keys: ["portfolio", "exemplos", "cases"], text: "Você pode explorar os destaques, produtos e serviços nesta mesma página." },
+        { keys: ["instagram", "arroba", "redes"], text: "Acompanhe novidades em @carlamitertech pelo link no topo ou na seção de contato." },
+        { keys: ["nao entendi", "outro assunto"], text: "Sem problemas. Escreva em poucas palavras o que você precisa ou fale com o suporte no WhatsApp." }
+    ];
+
+    function findSupportPhrase(rawText) {
+        const normalized = rawText
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+
+        let bestMatch = null;
+        let bestScore = 0;
+
+        for (const item of SUPPORT_PHRASES) {
+            let score = 0;
+            for (const k of item.keys) {
+                const nk = k.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+                if (normalized.includes(nk)) {
+                    score += nk.length;
+                }
+            }
+            if (score > bestScore) {
+                bestScore = score;
+                bestMatch = item;
+            }
+        }
+
+        return bestMatch ? bestMatch.text : null;
     }
 
     /* --- LÓGICA DO AGENTE DE ATENDIMENTO VIRTUAL ESPECIALISTA EM TI --- */
@@ -1635,6 +1781,13 @@
         body.scrollTop = body.scrollHeight;
     }
 
+    function formatLinksInText(text) {
+        return text.replace(
+            /(https:\/\/wa\.me\/[^\s.]+)/g,
+            '<a href="$1" target="_blank" rel="noopener noreferrer" style="color: var(--cyber-cyan); font-weight: 700; text-decoration: underline;">$1</a>'
+        );
+    }
+
     function processUserResponse() {
         const inputField = document.getElementById('botUserInput');
         const val = inputField.value.trim();
@@ -1644,12 +1797,26 @@
         inputField.value = '';
 
         let responseText = "";
-
         const lowerVal = val.toLowerCase();
-        if (lowerVal.includes('preço') || lowerVal.includes('quanto custa') || lowerVal.includes('valor') || lowerVal.includes('orçamento')) {
-            responseText = "O especialista técnico poderá analisar o seu caso em detalhes na nossa reunião. Vamos agendar?";
+
+        // Se o usuário fizer uma pergunta clara após iniciar ou sobre temas específicos, consulta as 100 frases
+        const looksLikeQuestion = val.includes("?") || /\b(como|qual|quais|quanto|onde|quando|por que|porque|pode|posso|tem|funciona|aceita|prazo|mei|pix|pwa|pdf|planilha|recibo|escala|taxify|plannerpets|baixo|curso|lgpd|suporte)\b/i.test(lowerVal);
+
+        if (botState >= 1 && looksLikeQuestion) {
+            const matchedPhrase = findSupportPhrase(val);
+            if (matchedPhrase) {
+                responseText = `${formatLinksInText(matchedPhrase)}<br><br><a href="${SUPPORT_WHATSAPP_BASE}?text=${encodeURIComponent('Olá! Vim do site Carlamitertech e preciso de suporte técnico.')}" target="_blank" rel="noopener noreferrer" style="color: var(--cyber-cyan); font-weight: 700; text-decoration: underline;">Converse com Suporte técnico @Carlamitertech no WhatsApp &rsaquo;</a>`;
+                appendMessage('bot', responseText);
+                speakText(matchedPhrase);
+                return;
+            }
+        }
+
+        if (lowerVal.includes('preço') || lowerVal.includes('preco') || lowerVal.includes('quanto custa') || lowerVal.includes('valor') || lowerVal.includes('orçamento') || lowerVal.includes('orcamento')) {
+            const phrase = findSupportPhrase(val) || "O especialista técnico poderá analisar o seu caso em detalhes na nossa reunião. Vamos agendar?";
+            responseText = `${formatLinksInText(phrase)}<br><br><a href="${SUPPORT_WHATSAPP_BASE}?text=${encodeURIComponent('Olá! Gostaria de tirar dúvida sobre valores e suporte técnico.')}" target="_blank" rel="noopener noreferrer" style="color: var(--cyber-cyan); font-weight: 700; text-decoration: underline;">Converse com Suporte técnico @Carlamitertech no WhatsApp &rsaquo;</a>`;
             appendMessage('bot', responseText);
-            speakText(responseText);
+            speakText(phrase);
             return;
         }
 
@@ -1664,9 +1831,10 @@
         } else if (botState === 2) {
             clientData.problem = val;
             botState = 3;
-            responseText = `Obrigado pelas informações, ${clientData.name}.<br><br>O especialista técnico poderá analisar o seu caso em detalhes na nossa reunião. Vamos agendar?<br><br><a href="https://wa.me/${siteInfo.phone}?text=${encodeURIComponent('Olá, meu nome é ' + clientData.name + ' da empresa ' + clientData.company + '. Gostaria de agendar a consultoria técnica para: ' + clientData.problem)}" target="_blank" style="color: var(--cyber-cyan); font-weight: 700; text-decoration: underline;">Clique aqui para confirmar no WhatsApp &rsaquo;</a>`;
+            responseText = `Obrigado pelas informações, ${clientData.name}.<br><br>O especialista técnico poderá analisar o seu caso em detalhes na nossa reunião. Vamos agendar?<br><br><a href="${SUPPORT_WHATSAPP_BASE}?text=${encodeURIComponent('Olá, meu nome é ' + clientData.name + ' da empresa ' + clientData.company + '. Gostaria de agendar a consultoria técnica para: ' + clientData.problem)}" target="_blank" rel="noopener noreferrer" style="color: var(--cyber-cyan); font-weight: 700; text-decoration: underline;">Converse com Suporte técnico @Carlamitertech no WhatsApp &rsaquo;</a>`;
         } else {
-            responseText = "Já registramos os seus dados. Para prosseguir com o agendamento da consultoria, clique no link do WhatsApp acima!";
+            const fallback = findSupportPhrase(val) || "Já registramos os seus dados. Para prosseguir, fale com o Suporte técnico @Carlamitertech no WhatsApp.";
+            responseText = `${formatLinksInText(fallback)}<br><br><a href="${SUPPORT_WHATSAPP_BASE}?text=${encodeURIComponent('Olá! Quero continuar o atendimento sobre: ' + (clientData.problem || val))}" target="_blank" rel="noopener noreferrer" style="color: var(--cyber-cyan); font-weight: 700; text-decoration: underline;">Converse com Suporte técnico @Carlamitertech no WhatsApp &rsaquo;</a>`;
         }
 
         appendMessage('bot', responseText);
