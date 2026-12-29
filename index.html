@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -239,6 +238,104 @@
         font-size: 0.92rem;
     }
 
+    /* ======================================================
+       ANIMAÇÕES MINIMALISTAS (SVG + CSS MOTION)
+       ====================================================== */
+    .anim-stage {
+        width: 100%;
+        height: 150px;
+        background: radial-gradient(circle at center, rgba(0, 240, 255, 0.06) 0%, rgba(10, 12, 18, 0.6) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .anim-stage svg {
+        width: 100%;
+        height: 120px;
+        max-width: 240px;
+    }
+
+    /* Animação 1: Terminal de Código Sob Medida */
+    .code-line-1 { stroke-dasharray: 60; stroke-dashoffset: 60; animation: drawLine 3.5s ease-in-out infinite; }
+    .code-line-2 { stroke-dasharray: 85; stroke-dashoffset: 85; animation: drawLine 3.5s ease-in-out 0.4s infinite; }
+    .code-line-3 { stroke-dasharray: 45; stroke-dashoffset: 45; animation: drawLine 3.5s ease-in-out 0.8s infinite; }
+    .code-cursor { animation: blinkCursor 1s step-end infinite; }
+
+    @keyframes drawLine {
+        0%, 15% { stroke-dashoffset: 85; opacity: 0.3; }
+        45%, 80% { stroke-dashoffset: 0; opacity: 1; }
+        100% { stroke-dashoffset: 0; opacity: 0.2; }
+    }
+
+    @keyframes blinkCursor {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+    }
+
+    /* Animação 2: Automação & Planilhas Inteligentes */
+    .bar-grow-1 { transform-origin: bottom; animation: barPulse 3.2s ease-in-out infinite; }
+    .bar-grow-2 { transform-origin: bottom; animation: barPulse 3.2s ease-in-out 0.4s infinite; }
+    .bar-grow-3 { transform-origin: bottom; animation: barPulse 3.2s ease-in-out 0.8s infinite; }
+    .data-node { animation: nodeGlow 3.2s ease-in-out infinite; }
+
+    @keyframes barPulse {
+        0%, 100% { transform: scaleY(0.65); opacity: 0.7; }
+        50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    @keyframes nodeGlow {
+        0%, 100% { r: 3; fill: #ffffff; }
+        50% { r: 4.5; fill: var(--cyber-cyan); }
+    }
+
+    /* Animação 3: App Web & PWA Mobile */
+    .pwa-float { animation: floatSmooth 4s ease-in-out infinite; }
+    .pwa-wave-1 { transform-origin: center; animation: pulseWave 3s ease-out infinite; }
+    .pwa-wave-2 { transform-origin: center; animation: pulseWave 3s ease-out 1s infinite; }
+
+    @keyframes floatSmooth {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+    }
+
+    @keyframes pulseWave {
+        0% { transform: scale(0.85); opacity: 0.7; }
+        100% { transform: scale(1.35); opacity: 0; }
+    }
+
+    /* Animação 4: Cartões Digitais & Identidade Interativa */
+    .card-layer-back { animation: cardShiftBack 4.5s ease-in-out infinite; }
+    .card-layer-front { animation: cardShiftFront 4.5s ease-in-out infinite; }
+    .qr-scan-line { animation: scanMove 3s ease-in-out infinite; }
+
+    @keyframes cardShiftBack {
+        0%, 100% { transform: translate(0, 0); }
+        50% { transform: translate(-6px, -4px); }
+    }
+
+    @keyframes cardShiftFront {
+        0%, 100% { transform: translate(0, 0); }
+        50% { transform: translate(5px, 4px); }
+    }
+
+    @keyframes scanMove {
+        0%, 100% { transform: translateY(0px); opacity: 0.4; }
+        50% { transform: translateY(22px); opacity: 1; }
+    }
+
+    /* Respeita preferência de movimento reduzido do usuário */
+    @media (prefers-reduced-motion: reduce) {
+        .anim-stage * {
+            animation: none !important;
+        }
+    }
+
     /* Seção Mídia & Destaques */
     .media-section {
         background-color: var(--bg-section-alt);
@@ -298,6 +395,43 @@
     .products-section {
         background-color: rgba(0, 0, 0, 0.3);
         border-bottom: 1px solid var(--border-color);
+    }
+
+    .products-showcase-bar {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+        margin-bottom: 36px;
+    }
+
+    .showcase-highlight {
+        background: rgba(18, 22, 30, 0.78);
+        border: 1px solid rgba(0, 240, 255, 0.22);
+        border-radius: 16px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        backdrop-filter: blur(10px);
+        transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .showcase-highlight:hover {
+        border-color: rgba(0, 240, 255, 0.55);
+        transform: translateY(-3px);
+    }
+
+    .showcase-highlight h4 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.15rem;
+        color: var(--text-primary);
+        margin-bottom: 6px;
+    }
+
+    .showcase-highlight p {
+        font-size: 0.86rem;
+        color: var(--text-muted);
+        line-height: 1.5;
     }
 
     .products-grid {
@@ -418,6 +552,12 @@
         flex-direction: column;
         justify-content: space-between;
         backdrop-filter: blur(8px);
+        transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .service-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 255, 255, 0.35);
     }
 
     .service-card h3 {
@@ -431,6 +571,7 @@
         color: var(--text-muted);
         margin-bottom: 25px;
         font-size: 0.9rem;
+        line-height: 1.55;
     }
 
     .service-price {
@@ -668,7 +809,7 @@
     }
 
     /* ======================================================
-       ESTILOS DA ASSISTENTE VIRTUAL ESPECIALISTA EM TI (CHAT INTERATIVO)
+       ESTILOS DA ASSISTENTE VIRTUAL ESPECIALISTA EM TI
        ====================================================== */
     #bot-container {
         position: fixed;
@@ -680,7 +821,6 @@
         align-items: flex-end;
     }
 
-    /* Botão Flutuante Com Foto */
     .bot-launcher {
         width: 72px;
         height: 72px;
@@ -722,7 +862,6 @@
         z-index: 2;
     }
 
-    /* Card da Assistente */
     .bot-card {
         display: none;
         width: 380px;
@@ -743,7 +882,6 @@
         to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Cabeçalho */
     .bot-header {
         background: linear-gradient(90deg, rgba(25, 40, 65, 0.95), rgba(12, 20, 35, 0.98));
         padding: 16px 20px;
@@ -794,7 +932,6 @@
         color: #ffffff;
     }
 
-    /* Palco da Foto Real */
     .bot-avatar-stage {
         height: 160px;
         background: radial-gradient(circle at 50% 40%, rgba(0, 240, 255, 0.15) 0%, rgba(5, 10, 20, 0.95) 75%);
@@ -814,7 +951,6 @@
         box-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
     }
 
-    /* Chat / Balão de Resposta */
     .bot-body {
         padding: 18px;
         max-height: 280px;
@@ -928,7 +1064,7 @@
         <div class="hero-text-content">
             <div class="hero-tag">Desenvolvimento & Tecnologia</div>
             <h1 id="displayHeroTitle">Carla Miter Tech</h1>
-            <h2 id="displayHeroSubtitle">Técnica de Sistemas, Desenvolvimento e Tecnologia & Designer na Empresa.Apoio contábil para empreendedores e negócios, Soluções computacionais e desenvolvimento web sob medida.</h2>
+            <h2 id="displayHeroSubtitle">Técnica de Sistemas, Contadora Parceira & Designer na Empresa. Soluções computacionais e desenvolvimento web sob medida.</h2>
         </div>
     </div>
 
@@ -978,6 +1114,54 @@
 <section id="produtos" class="products-section">
     <h2 class="section-title">Produtos & Soluções Prontas</h2>
     <p class="section-subtitle">Adquira soluções prontas desenvolvidas para otimizar sua rotina e seu negócio.</p>
+
+    <!-- ANIMAÇÕES 1 E 2: DESTAQUES DE PRODUTOS DIGITAIS & PWAs -->
+    <div class="products-showcase-bar">
+        <div class="showcase-highlight">
+            <div class="anim-stage" aria-hidden="true">
+                <!-- Animação 1: Aplicativos Web & PWAs Offline -->
+                <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="pwa-wave-1" cx="110" cy="60" r="34" stroke="#00f0ff" stroke-width="1" stroke-opacity="0.5"/>
+                    <circle class="pwa-wave-2" cx="110" cy="60" r="46" stroke="#ffffff" stroke-width="0.8" stroke-opacity="0.3"/>
+                    <g class="pwa-float">
+                        <rect x="86" y="18" width="48" height="84" rx="9" fill="#0d111a" stroke="#ffffff" stroke-width="1.5"/>
+                        <line x1="103" y1="25" x2="117" y2="25" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+                        <rect x="93" y="34" width="34" height="18" rx="4" fill="rgba(0,240,255,0.15)" stroke="#00f0ff" stroke-width="1"/>
+                        <line x1="94" y1="62" x2="124" y2="62" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+                        <line x1="94" y1="70" x2="116" y2="70" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="110" cy="91" r="2.5" fill="#00f0ff"/>
+                    </g>
+                </svg>
+            </div>
+            <div>
+                <h4>Aplicativos Web & PWAs Prontos</h4>
+                <p>Soluções leves que instalam direto no celular, funcionam sem depender de lojas e operam até mesmo offline.</p>
+            </div>
+        </div>
+
+        <div class="showcase-highlight">
+            <div class="anim-stage" aria-hidden="true">
+                <!-- Animação 2: Ferramentas Digitais, Recibos & Cartões -->
+                <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g class="card-layer-back">
+                        <rect x="52" y="24" width="96" height="60" rx="8" fill="#101520" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"/>
+                    </g>
+                    <g class="card-layer-front">
+                        <rect x="68" y="34" width="100" height="62" rx="8" fill="#0b0e14" stroke="#ffffff" stroke-width="1.5"/>
+                        <circle cx="88" cy="54" r="8" stroke="#00f0ff" stroke-width="1.3"/>
+                        <line x1="104" y1="50" x2="152" y2="50" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+                        <line x1="104" y1="58" x2="138" y2="58" stroke="rgba(255,255,255,0.45)" stroke-width="1.4" stroke-linecap="round"/>
+                        <rect x="80" y="72" width="76" height="12" rx="6" fill="rgba(0,240,255,0.14)" stroke="rgba(0,240,255,0.5)" stroke-width="0.9"/>
+                    </g>
+                </svg>
+            </div>
+            <div>
+                <h4>Ferramentas de Produtividade & PDF</h4>
+                <p>Geradores de recibos, escalas e materiais digitais prontos para compartilhar com clientes em segundos.</p>
+            </div>
+        </div>
+    </div>
+
     <div class="products-grid" id="productsGrid"></div>
 </section>
 
@@ -986,10 +1170,25 @@
     <h2 class="section-title">Serviços & Orçamento</h2>
     <p class="section-subtitle">Entre em contato para solicitar um orçamento personalizado conforme sua necessidade.</p>
     <div class="services-grid">
+
+        <!-- Serviço 1 com Animação 3: Sistemas & Web Sob Medida -->
         <div class="service-card">
             <div>
+                <div class="anim-stage" aria-hidden="true">
+                    <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="35" y="18" width="150" height="84" rx="10" fill="#0b0e14" stroke="rgba(255,255,255,0.35)" stroke-width="1.4"/>
+                        <line x1="35" y1="34" x2="185" y2="34" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+                        <circle cx="47" cy="26" r="2.5" fill="#00f0ff"/>
+                        <circle cx="56" cy="26" r="2.5" fill="rgba(255,255,255,0.4)"/>
+                        <circle cx="65" cy="26" r="2.5" fill="rgba(255,255,255,0.2)"/>
+                        <line class="code-line-1" x1="50" y1="48" x2="110" y2="48" stroke="#00f0ff" stroke-width="2" stroke-linecap="round"/>
+                        <line class="code-line-2" x1="58" y1="62" x2="143" y2="62" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                        <line class="code-line-3" x1="58" y1="76" x2="103" y2="76" stroke="rgba(255,255,255,0.65)" stroke-width="2" stroke-linecap="round"/>
+                        <rect class="code-cursor" x="108" y="72" width="6" height="8" rx="1" fill="#00f0ff"/>
+                    </svg>
+                </div>
                 <h3>Desenvolvimento de Sistemas & Soluções Digitais</h3>
-                <p>Desenvolvimento sob medida, criação de cartões interativos, automatização de planilhas e documentação técnica.</p>
+                <p>Desenvolvimento sob medida, criação de cartões interativos, sites institucionais e sistemas web personalizados para o seu negócio.</p>
                 <div class="service-price">A Combinar</div>
                 <div class="payment-methods">
                     <span class="payment-link" onclick="openModal('pixModal')">PIX</span>
@@ -997,6 +1196,33 @@
             </div>
             <a href="#" target="_blank" id="displayServiceQuoteBtn" class="btn-pay">Solicitar Orçamento</a>
         </div>
+
+        <!-- Serviço 2 com Animação 4: Planilhas Automatizadas & Apoio MEI -->
+        <div class="service-card">
+            <div>
+                <div class="anim-stage" aria-hidden="true">
+                    <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="40" y="20" width="140" height="80" rx="10" fill="#0b0e14" stroke="rgba(255,255,255,0.35)" stroke-width="1.4"/>
+                        <line x1="55" y1="84" x2="165" y2="84" stroke="rgba(255,255,255,0.25)" stroke-width="1.2"/>
+                        <rect class="bar-grow-1" x="68" y="54" width="14" height="30" rx="3" fill="rgba(255,255,255,0.35)"/>
+                        <rect class="bar-grow-2" x="103" y="42" width="14" height="42" rx="3" fill="rgba(0,240,255,0.45)" stroke="#00f0ff" stroke-width="1"/>
+                        <rect class="bar-grow-3" x="138" y="34" width="14" height="50" rx="3" fill="rgba(255,255,255,0.75)"/>
+                        <polyline points="75,50 110,38 145,29" stroke="#00f0ff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <circle class="data-node" cx="75" cy="50" r="3"/>
+                        <circle class="data-node" cx="110" cy="38" r="3"/>
+                        <circle class="data-node" cx="145" cy="29" r="3"/>
+                    </svg>
+                </div>
+                <h3>Planilhas Inteligentes & Apoio ao MEI</h3>
+                <p>Automatização de planilhas em Excel/Calc, digitalização de controles financeiros e assessoria especializada para abertura e gestão de MEI.</p>
+                <div class="service-price">A Combinar</div>
+                <div class="payment-methods">
+                    <span class="payment-link" onclick="openModal('pixModal')">PIX</span>
+                </div>
+            </div>
+            <a href="https://wa.me/5531975644571?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Planilhas%20ou%20Apoio%20MEI." target="_blank" class="btn-pay">Solicitar Orçamento</a>
+        </div>
+
     </div>
 </section>
 
@@ -1122,12 +1348,10 @@
             <button class="bot-close-btn" onclick="toggleBotCard()">&times;</button>
         </div>
 
-        <!-- Palco da Foto Real -->
         <div class="bot-avatar-stage">
             <img id="botAvatarImage" src="1000385669.jpg" alt="Assistente Virtual">
         </div>
 
-        <!-- Conteúdo do Chat -->
         <div class="bot-body" id="botBody">
             <div class="bot-speech-bubble" id="botBubbleText">
                 Olá! Seja bem-vindo(a) à Carlamitertech.<br><br>
@@ -1135,13 +1359,11 @@
             </div>
         </div>
 
-        <!-- Área de Entrada de Mensagem -->
         <div class="bot-input-area">
             <input type="text" id="botUserInput" class="bot-input-field" placeholder="Digite sua resposta aqui..." onkeypress="handleBotKeypress(event)">
             <button class="bot-send-btn" onclick="processUserResponse()">Enviar</button>
         </div>
 
-        <!-- Controles -->
         <div class="bot-controls">
             <button class="bot-voice-toggle active" id="btnVoiceToggle" onclick="toggleVoice()">
                 🔊 Voz: Ativada
@@ -1150,7 +1372,6 @@
         </div>
     </div>
 
-    <!-- Botão Flutuante -->
     <div class="bot-launcher" onclick="toggleBotCard()" title="Falar com a Assistente de TI">
         <div class="bot-launcher-badge"></div>
         <img id="botLauncherImage" src="1000385669.jpg" alt="Assistente Virtual">
@@ -1358,7 +1579,7 @@
 
     /* --- LÓGICA DO AGENTE DE ATENDIMENTO VIRTUAL ESPECIALISTA EM TI --- */
     let voiceEnabled = true;
-    let botState = 0; // 0: aguardando nome, 1: aguardando empresa, 2: aguardando problema, 3: finalizado
+    let botState = 0;
     let clientData = { name: '', company: '', problem: '' };
 
     function toggleBotCard() {
@@ -1476,5 +1697,5 @@
     });
 </script>
 </body>
-</html> 
+</html>
 
