@@ -61,11 +61,13 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
     }
 
     .logo {
         font-family: 'Playfair Display', serif;
-        font-size: 1.4rem;
+        font-size: 1.35rem;
         font-weight: 700;
         letter-spacing: 1.5px;
         color: var(--text-primary);
@@ -75,7 +77,7 @@
     nav {
         display: flex;
         align-items: center;
-        gap: 20px;
+        gap: 18px;
         flex-wrap: wrap;
     }
 
@@ -98,7 +100,7 @@
 
     section {
         padding: 120px 8% 80px 8%;
-        min-height: 80vh;
+        min-height: 75vh;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -110,22 +112,22 @@
     .profile-photo-container img { width: 170px; height: 170px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255, 255, 255, 0.3); }
     .hero-text-content { flex: 1; min-width: 280px; }
     .hero-tag { text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; color: #d1d1d1; margin-bottom: 10px; font-weight: 600; }
-    .hero h1 { font-family: 'Playfair Display', serif; font-size: 3.2rem; margin-bottom: 8px; }
-    .hero h2 { font-size: 1.25rem; color: var(--text-muted); font-weight: 300; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: 3.1rem; margin-bottom: 8px; }
+    .hero h2 { font-size: 1.2rem; color: var(--text-muted); font-weight: 300; }
 
-    .tech-vision { background-color: rgba(255, 255, 255, 0.9); border-left: 3px solid #000000; padding: 20px 24px; border-radius: 0 12px 12px 0; margin-bottom: 40px; }
+    .tech-vision { background-color: rgba(255, 255, 255, 0.9); border-left: 3px solid #000000; padding: 20px 24px; border-radius: 0 12px 12px 0; margin-bottom: 20px; }
     .tech-vision p { color: #1a1a1a; font-size: 1rem; line-height: 1.6; }
 
     .section-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 10px; }
     .section-subtitle { color: #d0d0d0; margin-bottom: 40px; font-size: 0.95rem; }
 
-    .skills-grid, .media-grid, .products-grid, .services-grid, .contact-grid, .inst-grid {
+    .media-grid, .products-grid, .services-grid, .contact-grid, .inst-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
         gap: 24px;
     }
 
-    .skill-card, .media-card, .inst-card {
+    .media-card, .inst-card {
         background-color: var(--bg-card);
         border: 1px solid var(--border-color);
         padding: 24px;
@@ -150,7 +152,7 @@
 
     .product-image-container {
         width: 100%;
-        height: 240px;
+        height: 260px;
         background-color: #021024;
         border-radius: 10px;
         overflow: hidden;
@@ -164,26 +166,24 @@
     .product-badge { align-self: flex-start; background: rgba(255, 255, 255, 0.15); font-size: 0.75rem; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; margin-bottom: 12px; font-weight: 600; }
     .product-card h3, .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; margin-bottom: 10px; }
     .product-card p, .service-card p { color: #d0d0d0; font-size: 0.9rem; margin-bottom: 18px; }
-    .product-price { font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; }
+    .product-price, .service-price { font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: #ffffff; }
 
     .btn-buy-product, .btn-pay {
         display: block;
         width: 100%;
-        padding: 13px;
+        padding: 14px;
         background-color: var(--accent-color);
         color: var(--accent-text);
         text-align: center;
         text-decoration: none;
         font-weight: 700;
         border-radius: 25px;
-        font-size: 0.85rem;
+        font-size: 0.88rem;
         text-transform: uppercase;
         letter-spacing: 1px;
         border: none;
         cursor: pointer;
     }
-
-    .product-support-note { margin-top: 10px; font-size: 0.76rem; color: var(--cyber-cyan); text-align: center; }
 
     .contact-item { background-color: rgba(240, 240, 240, 0.92); border: 1px solid #d0d0d0; padding: 24px; border-radius: 12px; display: flex; flex-direction: column; gap: 8px; }
     .contact-item span { font-size: 0.75rem; color: #444; text-transform: uppercase; font-weight: 700; }
@@ -208,7 +208,7 @@
     .modal-content {
         background-color: #141414;
         border: 1px solid rgba(255, 255, 255, 0.2);
-        padding: 28px;
+        padding: 26px;
         border-radius: 18px;
         max-width: 520px;
         width: 100%;
@@ -227,14 +227,14 @@
 
     .checkout-product-title {
         font-family: 'Playfair Display', serif;
-        font-size: 1.2rem;
+        font-size: 1.25rem;
         color: #111;
         margin-bottom: 4px;
     }
 
     .checkout-product-price {
-        font-size: 0.95rem;
-        font-weight: 700;
+        font-size: 1.15rem;
+        font-weight: 800;
         color: #198c29;
         margin-bottom: 14px;
     }
@@ -314,7 +314,7 @@
         font-size: 0.95rem;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.6px;
+        letter-spacing: 0.5px;
         cursor: pointer;
         box-shadow: 0 6px 0 #11631c;
     }
@@ -378,7 +378,7 @@
 
 <section id="produtos" class="products-section">
     <h2 class="section-title">Produtos & Soluções Prontas</h2>
-    <p class="section-subtitle">Pague via PIX (<strong>carlapemi@outlook.com</strong>) e envie o comprovante direto no WhatsApp.</p>
+    <p class="section-subtitle">Escolha o produto, clique em Comprar via PIX para copiar a chave e enviar o comprovante no WhatsApp.</p>
     <div class="products-grid" id="productsGrid"></div>
 </section>
 
@@ -389,17 +389,17 @@
             <div>
                 <h3>Desenvolvimento de Sistemas & Soluções Digitais</h3>
                 <p>Sites, PWAs, cartões interativos e sistemas sob medida.</p>
-                <div class="service-price">A Combinar</div>
+                <div class="service-price">A combinar</div>
             </div>
-            <button class="btn-pay" type="button" onclick="openPixCheckout('Serviço: Desenvolvimento de Sistemas', 'A Combinar')">Pagar PIX / Solicitar</button>
+            <button class="btn-pay" type="button" onclick="openPixCheckout('Serviço: Desenvolvimento de Sistemas', 'A combinar')">Comprar via PIX</button>
         </div>
         <div class="service-card">
             <div>
                 <h3>Planilhas Inteligentes & Apoio ao MEI</h3>
                 <p>Automatização em Excel/Calc e orientação para abertura de MEI.</p>
-                <div class="service-price">A Combinar</div>
+                <div class="service-price">A combinar</div>
             </div>
-            <button class="btn-pay" type="button" onclick="openPixCheckout('Serviço: Planilhas & Apoio MEI', 'A Combinar')">Pagar PIX / Solicitar</button>
+            <button class="btn-pay" type="button" onclick="openPixCheckout('Serviço: Planilhas & Apoio MEI', 'A combinar')">Comprar via PIX</button>
         </div>
     </div>
 </section>
@@ -412,8 +412,8 @@
             <a href="https://wa.me/5531975644571" target="_blank">(31) 97564-4571</a>
         </div>
         <div class="contact-item">
-            <span>E-mail / Chave PIX</span>
-            <a href="mailto:carlapemi@outlook.com">carlapemi@outlook.com</a>
+            <span>E-mail de atendimento</span>
+            <a href="mailto:carlamiter038@gmail.com">carlamiter038@gmail.com</a>
         </div>
         <div class="contact-item">
             <span>Instagram</span>
@@ -431,22 +431,22 @@
     </div>
 </section>
 
-<!-- MODAL CHECKOUT PIX + WHATSAPP COMPROVANTE -->
+<!-- MODAL CHECKOUT PIX (VALOR + CHAVE FIXA + ENVIO DE COMPROVANTE) -->
 <div id="pixCheckoutModal" class="modal">
     <div class="modal-content">
         <span class="close-modal" onclick="closeModal('pixCheckoutModal')">&times;</span>
         <div class="checkout-card">
             <div class="checkout-product-title" id="checkoutProductTitle">Produto</div>
-            <div class="checkout-product-price" id="checkoutProductPrice">PIX: carlapemi@outlook.com</div>
+            <div class="checkout-product-price" id="checkoutProductPrice">Valor: R$ 0,00</div>
 
-            <label class="checkout-label" for="buyerEmail">Seu melhor e-mail (para receber o acesso)</label>
+            <label class="checkout-label" for="buyerEmail">Seu melhor e-mail (para receber o produto)</label>
             <input id="buyerEmail" class="checkout-input" type="email" placeholder="seuemail@exemplo.com" required>
 
             <label class="checkout-label" for="buyerWhatsapp">WhatsApp (opcional - envio rápido)</label>
             <input id="buyerWhatsapp" class="checkout-input" type="tel" placeholder="(31) 90000-0000">
 
             <div class="pix-box-dashed">
-                <div class="pix-box-header">Pagamento via PIX (Chave E-mail)</div>
+                <div class="pix-box-header">Chave PIX para pagamento</div>
                 <div class="pix-copy-row">
                     <input id="checkoutPixKey" class="pix-key-input" type="text" value="carlapemi@outlook.com" readonly>
                     <button type="button" class="btn-pix-copy" onclick="copyCheckoutPix()">Copiar PIX</button>
@@ -454,7 +454,7 @@
             </div>
 
             <button type="button" class="btn-pix-confirm" onclick="confirmPixAndGoWhatsapp()">
-                Paguei o PIX — Enviar comprovante no WhatsApp
+                Enviar comprovante no WhatsApp
             </button>
             <div class="checkout-status" id="checkoutStatus"></div>
         </div>
@@ -478,15 +478,16 @@
         { title: "Apresentação Carla Miter Tech", type: "video", url: "video_1.mp4", desc: "Abertura de MEI, sistemas e produtos prontos." }
     ];
 
+    /* Edite o campo "price" de cada produto com o valor real que você cobra */
     const products = [
-        { id: 1, title: "App Web Táxify", category: "App Web", desc: "Gestão de corridas, despesas e faturamento diário.", price: "Consultar / PIX" },
-        { id: 2, title: "Agenda Diária [PWA]", category: "Agenda / PWA", desc: "Tarefas, calendário, finanças e metas offline.", price: "Consultar / PIX", image: "1000381994.jpg" },
-        { id: 3, title: "Aplicativo de Timbre para Baixista", category: "Áudio / PWA", desc: "Modelador, afinador e monitoramento.", price: "Consultar / PIX", image: "1000382382.jpg" },
-        { id: 4, title: "Organize seu negócio em 7 dias", category: "Curso", desc: "Roteiro prático para estruturar seu negócio.", price: "Consultar / PIX", image: "1000418591.png" },
-        { id: 5, title: "Plannerpets", category: "Planner", desc: "Organização e cuidado do pet.", price: "Consultar / PIX", image: "1000386604.jpg" },
-        { id: 6, title: "Recibo Profissional em Segundos", category: "Ferramenta", desc: "Recibos digitais em PDF para WhatsApp.", price: "Consultar / PIX", image: "1000429429.jpg" },
-        { id: 7, title: "Escala do Ministério", category: "Ferramenta", desc: "Escala do louvor prática para equipe.", price: "Consultar / PIX", image: "1000429715.jpg" },
-        { id: 8, title: "Tia criativa kids", category: "Ferramenta", desc: "66 histórias bíblicas prontas.", price: "Consultar / PIX", image: "1000436561.webp" }
+        { id: 1, title: "App Web Táxify", category: "App Web", desc: "Gestão de corridas, despesas e faturamento diário.", price: "R$ 49,90" },
+        { id: 2, title: "Agenda Diária [PWA]", category: "Agenda / PWA", desc: "Tarefas, calendário, finanças e metas offline.", price: "R$ 29,90", image: "1000381994.jpg" },
+        { id: 3, title: "Aplicativo de Timbre para Baixista", category: "Áudio / PWA", desc: "Modelador, afinador e monitoramento.", price: "R$ 59,90", image: "1000382382.jpg" },
+        { id: 4, title: "Organize seu negócio em 7 dias", category: "Curso", desc: "Roteiro prático para estruturar seu negócio.", price: "R$ 39,90", image: "1000418591.png" },
+        { id: 5, title: "Plannerpets", category: "Planner", desc: "Organização e cuidado do pet.", price: "R$ 19,90", image: "1000386604.jpg" },
+        { id: 6, title: "Recibo Profissional em Segundos", category: "Ferramenta", desc: "Recibos digitais em PDF para WhatsApp.", price: "R$ 24,90", image: "1000429429.jpg" },
+        { id: 7, title: "Escala do Ministério", category: "Ferramenta", desc: "Escala do louvor prática para equipe.", price: "R$ 19,90", image: "1000429715.jpg" },
+        { id: 8, title: "Tia criativa kids", category: "Ferramenta", desc: "66 histórias bíblicas prontas.", price: "R$ 29,90", image: "1000436561.webp" }
     ];
 
     let selectedProduct = { title: "", price: "" };
@@ -517,7 +518,6 @@
                     <button type="button" class="btn-buy-product" onclick="openPixCheckout('${p.title.replace(/'/g, "\\'")}', '${p.price}')">
                         Comprar via PIX
                     </button>
-                    <div class="product-support-note">Chave PIX: ${PIX_KEY} • Comprovante no WhatsApp</div>
                 </div>
             </div>
         `).join("");
@@ -526,7 +526,7 @@
     function openPixCheckout(title, price) {
         selectedProduct = { title, price };
         document.getElementById("checkoutProductTitle").innerText = title;
-        document.getElementById("checkoutProductPrice").innerText = `${price} • Chave PIX: ${PIX_KEY}`;
+        document.getElementById("checkoutProductPrice").innerText = `Valor: ${price}`;
         document.getElementById("checkoutStatus").innerText = "";
         document.getElementById("pixCheckoutModal").style.display = "flex";
     }
@@ -537,7 +537,7 @@
 
     function copyCheckoutPix() {
         navigator.clipboard?.writeText(PIX_KEY).catch(() => {});
-        document.getElementById("checkoutStatus").innerText = "Chave PIX copiada! Após pagar, clique no botão verde abaixo.";
+        document.getElementById("checkoutStatus").innerText = "Chave PIX copiada! Após pagar, clique para enviar o comprovante.";
     }
 
     function confirmPixAndGoWhatsapp() {
@@ -545,18 +545,18 @@
         const buyerWa = document.getElementById("buyerWhatsapp").value.trim();
 
         if (!email || !email.includes("@")) {
-            document.getElementById("checkoutStatus").innerText = "Informe seu e-mail para receber o acesso.";
+            document.getElementById("checkoutStatus").innerText = "Informe seu e-mail para receber o produto.";
             document.getElementById("buyerEmail").focus();
             return;
         }
 
         const msg = [
-            "Olá Carla! Fiz o pagamento via PIX.",
+            "Olá Carla! Segue o comprovante do pagamento via PIX.",
             `Produto/Serviço: ${selectedProduct.title}`,
+            `Valor: ${selectedProduct.price}`,
             `Chave PIX: ${PIX_KEY}`,
-            `E-mail para acesso: ${email}`,
-            buyerWa ? `Meu WhatsApp: ${buyerWa}` : "",
-            "Vou anexar o comprovante aqui."
+            `E-mail para envio: ${email}`,
+            buyerWa ? `Meu WhatsApp: ${buyerWa}` : ""
         ].filter(Boolean).join("\n");
 
         const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
