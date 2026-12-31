@@ -1458,7 +1458,7 @@
         <span class="close-modal" onclick="closeModal('pixCheckoutModal')">&times;</span>
         <div class="checkout-card">
             <div class="checkout-product-title" id="checkoutProductTitle">Produto</div>
-            <div class="checkout-product-price" id="checkoutProductPrice">Valor: Clique e adquira</div>
+            <div class="checkout-product-price" id="checkoutProductPrice">Valor: R$ 19,90</div>
 
             <div class="pix-box-dashed">
                 <div class="pix-box-header">Chave PIX para pagamento</div>
@@ -1595,6 +1595,7 @@
     /* --- DADOS ESTÁTICOS DO SITE --- */
     const SUPPORT_WHATSAPP_BASE = "https://wa.me/5531975644571";
     const PIX_KEY_FIXED = "carlapemi@outlook.com";
+    const PRODUCT_PRICE_FIXED = "R$ 19,90";
 
     const siteInfo = {
         name: "Carla Miter Tech",
@@ -1619,7 +1620,7 @@
     ];
 
     function buildProductSupportUrl(productTitle) {
-        const text = `Quero esse produto: ${productTitle}`;
+        const text = `Quero esse produto: ${productTitle} (${PRODUCT_PRICE_FIXED})`;
         return `${SUPPORT_WHATSAPP_BASE}?text=${encodeURIComponent(text)}`;
     }
 
@@ -1629,7 +1630,7 @@
             title: "App Web Táxify",
             category: "App Web",
             desc: "Aplicativo web voltado para motoristas gerenciarem corridas, despesas e faturamento diário de forma simples e direta no celular.",
-            price: "Clique e adquira",
+            price: PRODUCT_PRICE_FIXED,
             whatsappUrl: buildProductSupportUrl("App Web Táxify")
         },
         {
@@ -1637,7 +1638,7 @@
             title: "Agenda Diária [PWA]",
             category: "Agenda / PWA",
             desc: "Organização pessoal simples, completa e 100% offline. Módulos interativos de tarefas, calendário, finanças, metas e hábitos no seu celular.",
-            price: "Consulte / Adquira",
+            price: PRODUCT_PRICE_FIXED,
             image: "1000381994.jpg",
             whatsappUrl: buildProductSupportUrl("Agenda Diária PWA")
         },
@@ -1646,7 +1647,7 @@
             title: "Aplicativo de Timbre para Baixista",
             category: "Áudio / PWA",
             desc: "Modelador de baixo, DSP engine, afinador, analisador VU & Clip e plataforma de produção e monitoramento ao vivo para baixistas.",
-            price: "Consulte / Adquira",
+            price: PRODUCT_PRICE_FIXED,
             image: "1000382382.jpg",
             whatsappUrl: buildProductSupportUrl("Aplicativo de Timbre para Baixista")
         },
@@ -1655,7 +1656,7 @@
             title: "Organize seu negócio em 7 dias",
             category: "Curso",
             desc: "O organize seu negócio em 7 dias é um curso prático e direto.",
-            price: "Adquira",
+            price: PRODUCT_PRICE_FIXED,
             image: "1000418591.png",
             whatsappUrl: buildProductSupportUrl("Organize seu negócio em 7 dias")
         },
@@ -1664,7 +1665,7 @@
             title: "Plannerpets",
             category: "plannerpets",
             desc: "Organização e cuidado.",
-            price: "Adquira",
+            price: PRODUCT_PRICE_FIXED,
             image: "1000386604.jpg",
             whatsappUrl: buildProductSupportUrl("Plannerpets")
         },
@@ -1673,7 +1674,7 @@
             title: "Recibo Profissional em Segundos",
             category: "App Web / Ferramenta",
             desc: "Gere recibos digitais profissionais em PDF em poucos segundos e compartilhe direto no WhatsApp dos seus clientes.",
-            price: "Adquira",
+            price: PRODUCT_PRICE_FIXED,
             image: "1000429429.jpg",
             whatsappUrl: buildProductSupportUrl("Recibo Profissional em Segundos")
         },
@@ -1682,7 +1683,7 @@
             title: "Escala do Ministério",
             category: "App Web / Ferramenta",
             desc: "Monte a escala do louvor de forma prática e envie direto no WhatsApp da equipe.",
-            price: "Adquira",
+            price: PRODUCT_PRICE_FIXED,
             image: "1000429715.jpg",
             whatsappUrl: buildProductSupportUrl("Escala do Ministério")
         },
@@ -1691,13 +1692,13 @@
             title: "Tia criativa kids",
             category: "app web/ferramentas",
             desc: "66 histórias bíblicas prontas",
-            price: "Comprar/adquirir",
+            price: PRODUCT_PRICE_FIXED,
             image: "1000436561.webp",
             whatsappUrl: buildProductSupportUrl("Tia criativa kids")
         }
     ];
 
-    let selectedProduct = { title: "", price: "" };
+    let selectedProduct = { title: "", price: PRODUCT_PRICE_FIXED };
 
     function renderSiteInfo() {
         document.getElementById('pageTitle').innerText = `${siteInfo.name} - Portfólio, Serviços & Produtos`;
@@ -1787,17 +1788,19 @@
         });
     }
 
-    function openPixCheckout(title, price) {
-        selectedProduct = { title, price };
+    function openPixCheckout(title, price = PRODUCT_PRICE_FIXED) {
+        const finalPrice = price || PRODUCT_PRICE_FIXED;
+        selectedProduct = { title, price: finalPrice };
         document.getElementById("checkoutProductTitle").innerText = title;
-        document.getElementById("checkoutProductPrice").innerText = `Valor: ${price}`;
+        document.getElementById("checkoutProductPrice").innerText = `Valor: ${finalPrice}`;
+        document.getElementById("checkoutPixKey").value = PIX_KEY_FIXED;
         document.getElementById("checkoutStatus").innerText = "";
         document.getElementById("pixCheckoutModal").style.display = "flex";
     }
 
     function copyCheckoutPix() {
         navigator.clipboard?.writeText(PIX_KEY_FIXED).catch(() => {});
-        document.getElementById("checkoutStatus").innerText = "Chave PIX copiada! Após pagar, clique para enviar o comprovante.";
+        document.getElementById("checkoutStatus").innerText = `Chave PIX (${PIX_KEY_FIXED}) copiada! Após pagar ${selectedProduct.price}, envie o comprovante.`;
     }
 
     function confirmPixAndGoWhatsapp() {
@@ -1845,9 +1848,9 @@
         { keys: ["duvida", "pergunta"], text: "Pode enviar sua pergunta. Se envolver configuração específica, o suporte técnico valida com você." },
         { keys: ["obrigado", "obrigada", "valeu", "grato"], text: "Por nada! Se precisar de mais algum detalhe, estou por aqui." },
         { keys: ["tchau", "ate logo", "encerrar"], text: "Até breve! Sucesso no seu projeto e conte com a Carlamitertech." },
-        { keys: ["preco", "valor", "quanto custa", "tabela"], text: "Os valores variam conforme o escopo ou campanha vigente; confirme o item no WhatsApp para receber o retorno atualizado." },
+        { keys: ["preco", "valor", "quanto custa", "tabela"], text: "Todos os produtos prontos custam R$ 19,90; clique em Comprar via PIX para ver a chave e enviar o comprovante." },
         { keys: ["orcamento", "proposta", "cotacao"], text: "Para orçamento personalizado, descreva o problema atual, o resultado esperado e o prazo desejado." },
-        { keys: ["pix", "pagamento", "pagar", "chave"], text: "Aceitamos PIX pela chave carlapemi@outlook.com; clique em Comprar via PIX no produto para copiar." },
+        { keys: ["pix", "pagamento", "pagar", "chave"], text: "Aceitamos PIX pela chave carlapemi@outlook.com (R$ 19,90 por produto); clique em Comprar via PIX para copiar." },
         { keys: ["parcela", "cartao", "credito", "boleto"], text: "Condições de parcelamento ou links externos dependem do produto ou acordo combinado no atendimento." },
         { keys: ["desconto", "promocao", "cupom"], text: "Consulte a equipe no WhatsApp se há condições especiais para pacotes ou indicações." },
         { keys: ["nota fiscal", "recibo", "nf"], text: "Emitimos recibos e orientamos sobre documentação conforme o tipo de contratação." },
@@ -1856,26 +1859,26 @@
         { keys: ["gratuito", "gratis", "teste", "demo"], text: "Alguns recursos possuem demonstração ou prévia; pergunte qual solução você quer testar." },
         { keys: ["mensalidade", "recorrencia", "assinatura"], text: "Soluções prontas não exigem mensalidade obrigatória, salvo hospedagem ou serviços extras contratados." },
         { keys: ["custo escondido", "taxa"], text: "Não aplicamos taxas ocultas; qualquer custo de domínio ou hospedagem é avisado previamente." },
-        { keys: ["fechar", "contratar", "comprar"], text: "Para adquirir qualquer produto, clique em Comprar via PIX para copiar a chave e enviar o comprovante no WhatsApp." },
+        { keys: ["fechar", "contratar", "comprar"], text: "Para adquirir qualquer produto por R$ 19,90, clique em Comprar via PIX para copiar a chave e enviar o comprovante no WhatsApp." },
         { keys: ["comparar", "diferenca", "qual escolher"], text: "Se você busca agilidade imediata, um produto pronto resolve; se há regra própria, vale ir de sob medida." },
         { keys: ["combo", "pacote", "conjunto"], text: "Podemos montar pacotes combinando site, cartão digital, planilhas e apoio inicial." },
         { keys: ["aprovacao", "contrato"], text: "Alinhamos escopo, entregas e prazos por escrito antes de iniciar a execução." },
-        { keys: ["taxify", "motorista", "corrida", "taxi"], text: "O App Web Táxify ajuda motoristas a acompanhar corridas, despesas e faturamento diário no celular." },
-        { keys: ["agenda", "diaria", "rotina", "habitos"], text: "A Agenda Diária PWA reúne tarefas, calendário, finanças e metas em um formato leve para o dia a dia." },
-        { keys: ["baixo", "baixista", "timbre", "afinador", "audio"], text: "O Aplicativo de Timbre para Baixista foi pensado para estudo, referência de timbre e apoio em monitoramento." },
-        { keys: ["7 dias", "curso", "organize seu negocio"], text: "O curso Organize seu negócio em 7 dias traz um roteiro prático para estruturar processos básicos." },
-        { keys: ["plannerpets", "pet", "cachorro", "gato"], text: "O Plannerpets organiza vacinas, consultas, rotina e gastos do seu pet em um só lugar." },
-        { keys: ["recibo", "comprovante", "pdf"], text: "O Recibo Profissional em Segundos agiliza a emissão de comprovantes digitais para enviar ao cliente." },
-        { keys: ["escala", "ministerio", "louvor", "equipe"], text: "A Escala do Ministério facilita organizar datas e funções da equipe e compartilhar no WhatsApp." },
-        { keys: ["tia criativa", "kids", "historias biblicas", "infantil"], text: "O Tia criativa kids reúne 66 histórias bíblicas prontas e recursos de apoio para o ministério infantil." },
-        { keys: ["link do produto", "onde compra", "adquirir"], text: "Clique em Comprar via PIX no produto desejado para visualizar a chave e enviar o comprovante no WhatsApp." },
+        { keys: ["taxify", "motorista", "corrida", "taxi"], text: "O App Web Táxify (R$ 19,90) ajuda motoristas a acompanhar corridas, despesas e faturamento diário no celular." },
+        { keys: ["agenda", "diaria", "rotina", "habitos"], text: "A Agenda Diária PWA (R$ 19,90) reúne tarefas, calendário, finanças e metas em um formato leve para o dia a dia." },
+        { keys: ["baixo", "baixista", "timbre", "afinador", "audio"], text: "O Aplicativo de Timbre para Baixista (R$ 19,90) foi pensado para estudo, referência de timbre e apoio em monitoramento." },
+        { keys: ["7 dias", "curso", "organize seu negocio"], text: "O curso Organize seu negócio em 7 dias (R$ 19,90) traz um roteiro prático para estruturar processos básicos." },
+        { keys: ["plannerpets", "pet", "cachorro", "gato"], text: "O Plannerpets (R$ 19,90) organiza vacinas, consultas, rotina e gastos do seu pet em um só lugar." },
+        { keys: ["recibo", "comprovante", "pdf"], text: "O Recibo Profissional em Segundos (R$ 19,90) agiliza a emissão de comprovantes digitais para enviar ao cliente." },
+        { keys: ["escala", "ministerio", "louvor", "equipe"], text: "A Escala do Ministério (R$ 19,90) facilita organizar datas e funções da equipe e compartilhar no WhatsApp." },
+        { keys: ["tia criativa", "kids", "historias biblicas", "infantil"], text: "O Tia criativa kids (R$ 19,90) reúne 66 histórias bíblicas prontas e recursos de apoio para o ministério infantil." },
+        { keys: ["link do produto", "onde compra", "adquirir"], text: "Clique em Comprar via PIX no produto desejado para visualizar R$ 19,90, a chave e enviar o comprovante no WhatsApp." },
         { keys: ["atualizacao do produto", "versao nova"], text: "Melhorias em produtos digitais seguem o cronograma da plataforma; consulte o suporte sobre sua versão." },
         { keys: ["revenda", "afiliado", "parceria"], text: "Interesse em parcerias ou revenda pode ser tratado diretamente pelo canal de suporte." },
         { keys: ["licenca", "quantos aparelhos"], text: "As condições de uso por dispositivo são explicadas no momento da contratação." },
         { keys: ["personalizar produto", "logo no recibo"], text: "Customizações visuais em ferramentas prontas podem ser cotadas como serviço adicional." },
         { keys: ["arquivo", "formato", "baixar"], text: "O formato de entrega (web, PWA, PDF ou planilha) varia conforme o produto escolhido." },
         { keys: ["tutorial", "como usar"], text: "Após o envio, orientamos os passos iniciais para você configurar e usar sem travar." },
-        { keys: ["catalogo", "todos os produtos"], text: "Na seção Produtos você encontra os 8 itens disponíveis com resumo e opção de compra via PIX." },
+        { keys: ["catalogo", "todos os produtos"], text: "Na seção Produtos você encontra os 8 itens disponíveis por R$ 19,90 cada com opção de compra via PIX." },
         { keys: ["pwa", "offline", "instalar", "aplicativo"], text: "PWAs abrem no navegador e podem ser adicionados à tela inicial do celular com comportamento de app." },
         { keys: ["internet", "sem sinal", "conexao"], text: "Recursos com cache local funcionam mesmo com conexão instável, respeitando os limites do navegador." },
         { keys: ["android", "iphone", "ios", "celular"], text: "Nossos projetos web são responsivos para Android, iPhone e computadores." },
@@ -2012,7 +2015,7 @@
 
     function renderBotMenu(greetingPrefix = "") {
         const buttonsHtml = products
-            .map(p => `<button class="bot-menu-btn" type="button" onclick="openBotProductDetail(${p.id})">${p.title}</button>`)
+            .map(p => `<button class="bot-menu-btn" type="button" onclick="openBotProductDetail(${p.id})">${p.title} — ${p.price}</button>`)
             .join("");
 
         const menuHtml = `
@@ -2045,7 +2048,7 @@
             </div>
         `;
         appendMessage('bot', detailHtml);
-        speakText(`${product.title}. ${product.desc}`);
+        speakText(`${product.title}. ${product.desc}. Valor: ${product.price}`);
     }
 
     function formatLinksInText(text) {
