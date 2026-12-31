@@ -166,7 +166,7 @@
     .product-badge { align-self: flex-start; background: rgba(255, 255, 255, 0.15); font-size: 0.75rem; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; margin-bottom: 12px; font-weight: 600; }
     .product-card h3, .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; margin-bottom: 10px; }
     .product-card p, .service-card p { color: #d0d0d0; font-size: 0.9rem; margin-bottom: 18px; }
-    .product-price, .service-price { font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: #ffffff; }
+    .product-price, .service-price { font-size: 1.35rem; font-weight: 700; margin-bottom: 14px; color: #ffffff; }
 
     .btn-buy-product, .btn-pay {
         display: block;
@@ -363,11 +363,11 @@
         <div class="hero-text-content">
             <div class="hero-tag">Desenvolvimento & Tecnologia</div>
             <h1>Carla Miter Tech</h1>
-            <h2>Técnica de Sistemas, Desenvolvimento e Tecnologia & Designer na Empresa. Apoio contábil para empreendedores e negócios.</h2>
+            <h2>Técnica de Sistemas, Desenvolvimento e Tecnologia & Designer na Empresa. Apoio contábil para empreendedores e negócios, Soluções computacionais e desenvolvimento web sob medida.</h2>
         </div>
     </div>
     <div class="tech-vision">
-        <p><strong>Minha visão como técnica:</strong> focada em criar soluções simples, acessíveis e funcionais para o dia a dia.</p>
+        <p><strong>Minha visão como técnica:</strong> focada em criar soluções simples, acessíveis e funcionais para o dia a dia. Estou sempre em constante atualização e acompanhando as tendências da área de tecnologia.</p>
     </div>
 </section>
 
@@ -388,18 +388,18 @@
         <div class="service-card">
             <div>
                 <h3>Desenvolvimento de Sistemas & Soluções Digitais</h3>
-                <p>Sites, PWAs, cartões interativos e sistemas sob medida.</p>
-                <div class="service-price">A combinar</div>
+                <p>Desenvolvimento sob medida, criação de cartões interativos, sites institucionais e sistemas web personalizados para o seu negócio.</p>
+                <div class="service-price">A Combinar</div>
             </div>
-            <button class="btn-pay" type="button" onclick="openPixCheckout('Serviço: Desenvolvimento de Sistemas', 'A combinar')">Comprar via PIX</button>
+            <button class="btn-pay" type="button" onclick="openPixCheckout('Serviço: Desenvolvimento de Sistemas & Soluções Digitais', 'A Combinar')">Comprar via PIX</button>
         </div>
         <div class="service-card">
             <div>
                 <h3>Planilhas Inteligentes & Apoio ao MEI</h3>
-                <p>Automatização em Excel/Calc e orientação para abertura de MEI.</p>
-                <div class="service-price">A combinar</div>
+                <p>Automatização de planilhas em Excel/Calc, digitalização de controles financeiros e assessoria especializada para abertura e gestão de MEI.</p>
+                <div class="service-price">A Combinar</div>
             </div>
-            <button class="btn-pay" type="button" onclick="openPixCheckout('Serviço: Planilhas & Apoio MEI', 'A combinar')">Comprar via PIX</button>
+            <button class="btn-pay" type="button" onclick="openPixCheckout('Serviço: Planilhas Inteligentes & Apoio ao MEI', 'A Combinar')">Comprar via PIX</button>
         </div>
     </div>
 </section>
@@ -425,9 +425,9 @@
 <section id="institucional" class="inst-section">
     <h2 class="section-title">Institucional</h2>
     <div class="inst-grid">
-        <div class="inst-card"><h4>Missão</h4><p>Soluções digitais acessíveis para pequenos negócios e autônomos.</p></div>
-        <div class="inst-card"><h4>Visão</h4><p>Unir tecnologia, design e organização prática.</p></div>
-        <div class="inst-card"><h4>Valores</h4><p>Transparência, ética e respeito aos dados.</p></div>
+        <div class="inst-card"><h4>Missão</h4><p>Oferecer suporte tecnológico e soluções digitais acessíveis, ajudando pequenos negócios e autônomos a se estruturarem e crescerem com facilidade.</p></div>
+        <div class="inst-card"><h4>Visão</h4><p>Ser referência em soluções computacionais simples, funcionais e humanizadas, unindo tecnologia, design e visão contábil prática.</p></div>
+        <div class="inst-card"><h4>Valores</h4><p>Transparência, constante atualização técnica, simplicidade, ética profissional e respeito absoluto aos dados de cada cliente.</p></div>
     </div>
 </section>
 
@@ -437,7 +437,7 @@
         <span class="close-modal" onclick="closeModal('pixCheckoutModal')">&times;</span>
         <div class="checkout-card">
             <div class="checkout-product-title" id="checkoutProductTitle">Produto</div>
-            <div class="checkout-product-price" id="checkoutProductPrice">Valor: R$ 0,00</div>
+            <div class="checkout-product-price" id="checkoutProductPrice">Valor: Clique e adquira</div>
 
             <label class="checkout-label" for="buyerEmail">Seu melhor e-mail (para receber o produto)</label>
             <input id="buyerEmail" class="checkout-input" type="email" placeholder="seuemail@exemplo.com" required>
@@ -475,19 +475,18 @@
     const WHATSAPP_NUMBER = "5531975644571";
 
     const mediaList = [
-        { title: "Apresentação Carla Miter Tech", type: "video", url: "video_1.mp4", desc: "Abertura de MEI, sistemas e produtos prontos." }
+        { title: "Apresentação Carla Miter Tech", type: "video", url: "video_1.mp4", desc: "Abertura de MEI, sistemas, presença digital, produtos prontos e muito mais." }
     ];
 
-    /* Edite o campo "price" de cada produto com o valor real que você cobra */
     const products = [
-        { id: 1, title: "App Web Táxify", category: "App Web", desc: "Gestão de corridas, despesas e faturamento diário.", price: "R$ 49,90" },
-        { id: 2, title: "Agenda Diária [PWA]", category: "Agenda / PWA", desc: "Tarefas, calendário, finanças e metas offline.", price: "R$ 29,90", image: "1000381994.jpg" },
-        { id: 3, title: "Aplicativo de Timbre para Baixista", category: "Áudio / PWA", desc: "Modelador, afinador e monitoramento.", price: "R$ 59,90", image: "1000382382.jpg" },
-        { id: 4, title: "Organize seu negócio em 7 dias", category: "Curso", desc: "Roteiro prático para estruturar seu negócio.", price: "R$ 39,90", image: "1000418591.png" },
-        { id: 5, title: "Plannerpets", category: "Planner", desc: "Organização e cuidado do pet.", price: "R$ 19,90", image: "1000386604.jpg" },
-        { id: 6, title: "Recibo Profissional em Segundos", category: "Ferramenta", desc: "Recibos digitais em PDF para WhatsApp.", price: "R$ 24,90", image: "1000429429.jpg" },
-        { id: 7, title: "Escala do Ministério", category: "Ferramenta", desc: "Escala do louvor prática para equipe.", price: "R$ 19,90", image: "1000429715.jpg" },
-        { id: 8, title: "Tia criativa kids", category: "Ferramenta", desc: "66 histórias bíblicas prontas.", price: "R$ 29,90", image: "1000436561.webp" }
+        { id: 1, title: "App Web Táxify", category: "App Web", desc: "Aplicativo web voltado para motoristas gerenciarem corridas, despesas e faturamento diário de forma simples e direta no celular.", price: "Clique e adquira" },
+        { id: 2, title: "Agenda Diária [PWA]", category: "Agenda / PWA", desc: "Organização pessoal simples, completa e 100% offline. Módulos interativos de tarefas, calendário, finanças, metas e hábitos no seu celular.", price: "Consulte / Adquira", image: "1000381994.jpg" },
+        { id: 3, title: "Aplicativo de Timbre para Baixista", category: "Áudio / PWA", desc: "Modelador de baixo, DSP engine, afinador, analisador VU & Clip e plataforma de produção e monitoramento ao vivo para baixistas.", price: "Consulte / Adquira", image: "1000382382.jpg" },
+        { id: 4, title: "Organize seu negócio em 7 dias", category: "Curso", desc: "O organize seu negócio em 7 dias é um curso prático e direto.", price: "Adquira", image: "1000418591.png" },
+        { id: 5, title: "Plannerpets", category: "plannerpets", desc: "Organização e cuidado.", price: "Adquira", image: "1000386604.jpg" },
+        { id: 6, title: "Recibo Profissional em Segundos", category: "App Web / Ferramenta", desc: "Gere recibos digitais profissionais em PDF em poucos segundos e compartilhe direto no WhatsApp dos seus clientes.", price: "Adquira", image: "1000429429.jpg" },
+        { id: 7, title: "Escala do Ministério", category: "App Web / Ferramenta", desc: "Monte a escala do louvor de forma prática e envie direto no WhatsApp da equipe.", price: "Adquira", image: "1000429715.jpg" },
+        { id: 8, title: "Tia criativa kids", category: "app web/ferramentas", desc: "66 histórias bíblicas prontas", price: "Comprar/adquirir", image: "1000436561.webp" }
     ];
 
     let selectedProduct = { title: "", price: "" };
